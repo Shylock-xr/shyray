@@ -7,12 +7,16 @@ const {label,author,figure:f,track}=study;
 const tag=f ? label+" · Fig. "+f.num : label;
 const title=author+" · "+study.date.slice(0,4);
 const src=f?.src;
+const file=src?.split("/").pop();
+const card="/media/card/"+file+".webp";
+const reading="/media/read/"+file+".webp";
 const target=f?.ref||study.landing;
 ---
 {compact && src && f && (
  <button type="button" class="diagram-tile" data-track={track} data-zoom-figure aria-haspopup="dialog" aria-label={"Enlarge "+tag+" by "+author} title={tag+" · "+title+" · "+f.license}>
   <strong>{label}</strong>
-  <img src={src} alt="" loading="lazy" decoding="async"/>
+  <img src={card} data-fallback={reading} alt={tag} loading="lazy" decoding="async"/>
+  <span class="image-message" hidden>Open figure</span>
   <span>Fig. {f.num} <Ink name="search" size={14}/></span>
  </button>
 )}
@@ -28,7 +32,8 @@ const target=f?.ref||study.landing;
   {study.note && <p>{study.note}</p>}
   {src && f && <figure>
     <button type="button" data-zoom-figure class="diagram-inline" aria-label={"Enlarge "+tag} aria-haspopup="dialog">
-     <img src={src} alt={f.alt} loading="lazy"/>
+     <img src={reading} data-fallback={card} alt={f.alt} loading="lazy" decoding="async"/>
+     <span class="image-message" hidden>Preview unavailable</span>
      <span><Ink name="search" size={15}/> Enlarge figure</span>
     </button>
     <figcaption><a href={target} target="_blank" rel="noopener noreferrer">{tag}</a> · {title} · <a href={f.licenseUrl} target="_blank" rel="noopener noreferrer">{f.license}</a></figcaption>
@@ -49,7 +54,10 @@ const target=f?.ref||study.landing;
     <form method="dialog"><button type="submit" aria-label="Close figure"><Ink name="close" size={21}/></button></form>
    </div>
   </div>
-  <div class="diagram-full" tabindex="0"><img src={src} alt={f.alt} loading="lazy"/></div>
+  <div class="diagram-full" tabindex="0">
+   <img data-original={src+"?v=2"} data-fallback={reading} alt={f.alt} hidden/>
+   <p class="image-message" role="status" aria-live="polite">Loading figure…</p>
+  </div>
   <div class="diagram-credit">
    <span>{title} · <a href={f.licenseUrl} target="_blank" rel="noopener noreferrer">{f.license}</a></span>
    <a href={target} target="_blank" rel="noopener noreferrer">View in paper <Ink name="link" size={15}/></a>

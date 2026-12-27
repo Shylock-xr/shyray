@@ -47,6 +47,9 @@ html:has(.diagram-viewer[open]){overflow:hidden}
 .diagram-tools form{margin:0}
 .diagram-tools [aria-pressed=true]{color:var(--ice-sheet);background:var(--ice-blue)}
 .diagram-full{max-height:65dvh}
+#main .diagram-full .image-message{margin:.65rem;text-align:center;color:#34587a;font-size:.9rem}
+.diagram-full img[data-pending]{opacity:.76}
+.diagram-tile .image-message{border:1px dashed #90abc6;padding:.6rem;border-radius:8px}
 #main .diagram-full img{max-height:60dvh;object-fit:contain;max-width:none;cursor:zoom-in}
 #main .magnified .diagram-full img{width:200%;min-width:970px;max-height:none;cursor:zoom-out}
 #main .diagram-inline img{max-height:70vh;object-fit:contain}

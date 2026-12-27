@@ -23,7 +23,7 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
 ---
 <div class="journal-home">
  <section class="winter" aria-label="Introduction">
-  <img class="scenery" src="/winter.webp" fetchpriority="high" alt="" width="2172" height="724" />
+  <img class="scenery" src="/winter.webp" srcset="/media/hero/winter.webp 1440w, /winter.webp 2172w" sizes="(max-width: 800px) 1080px, 100vw" data-fallback="/media/hero/winter.webp" fetchpriority="high" alt="" width="2172" height="724" />
   <div class="winter-copy">
    <p class="eyebrow"><span></span>Research journal</p>
    <h1>Shyray’s <em>Notebook</em></h1>
@@ -50,7 +50,7 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
   <aside class="bio-rail" aria-label="About the author and topics">
    <section class="sheet bio">
     <a class="portrait" aria-label={`About ${siteConfig.author}`} href="/about/">
-     <img class="author-photo" src="/avatar.webp" width="384" height="384" alt="Two hands intertwined with a red ribbon" />
+     <img class="author-photo" src="/avatar.webp?v=original-2" width="512" height="512" alt="Two hands intertwined with a red ribbon" />
      <span class="medal"><Ink name="spark" size={16}/></span>
     </a>
     <h2>{siteConfig.author}</h2>

@@ -51,6 +51,67 @@
   }
   window.addEventListener("scroll",queueMove,{passive:true});
   window.addEventListener("resize",queueMove);
+  // Failures can occur before this deferred script starts. Handle both those
+  // and later failures when a lazy card comes into view on another page.
+  function recoverImage(img){
+    if(!(img instanceof HTMLImageElement)||img.dataset.original||img.dataset.retrying)return;
+    const url=img.currentSrc||img.src;
+    if(!url||new URL(url).origin!==location.origin)return;
+    const attempt=Number(img.dataset.attempt||0);
+    const fallback=img.dataset.fallback;
+    if(attempt>=2){
+      img.hidden=true;
+      const note=$(".image-message",img.parentElement);
+      if(note)note.hidden=false;
+      return;
+    }
+    img.dataset.attempt=String(attempt+1);
+    img.dataset.retrying="true";
+    setTimeout(()=>{
+      delete img.dataset.retrying;
+      if(!img.isConnected||img.naturalWidth)return;
+      const next=new URL(attempt===1&&fallback?fallback:url,location.href);
+      next.searchParams.set("retry",String(attempt+1));
+      img.removeAttribute("srcset");
+      img.src=next.href;
+    },attempt===0?400:1500);
+  }
+  document.addEventListener("error",e=>recoverImage(e.target),true);
+  for(const img of document.images)if(img.complete&&!img.naturalWidth)recoverImage(img);
+
+  // Do not fetch the large, full-resolution figures in closed dialogs.
+  // Keep a decoded preview on screen while the original is in flight.
+  async function loadFigure(viewer,trigger){
+    const img=$("[data-original]",viewer), note=$(".image-message",viewer);
+    if(img.dataset.ready||img.dataset.pending)return;
+    img.dataset.pending="true";
+    const preview=$("img",trigger);
+    if(preview?.naturalWidth){
+      img.src=preview.currentSrc;
+      img.hidden=false;
+    }
+    note.hidden=false;
+    note.textContent="Loading full resolution…";
+    for(const path of [img.dataset.original,img.dataset.original+"&retry=1",img.dataset.fallback]){
+      const request=new Image();
+      request.src=path;
+      try{
+        await request.decode();
+        img.src=path;
+        img.hidden=false;
+        delete img.dataset.pending;
+        if(path===img.dataset.fallback){
+          note.textContent="Showing a preview. The original is available in the paper.";
+        }else{
+          img.dataset.ready="true";
+          note.hidden=true;
+        }
+        return;
+      }catch{ /* Try another source before falling back to the paper link. */ }
+    }
+    delete img.dataset.pending;
+    note.textContent="Full image unavailable. Use “View in paper” below.";
+  }
   function scaleFigure(viewer,zoom){
     viewer.classList.toggle("magnified",zoom);
     const control=$("[data-magnify]",viewer);
@@ -72,6 +133,7 @@
       if(viewer&&!viewer.open){
         viewer.showModal();
         scaleFigure(viewer,false);
+        loadFigure(viewer,trigger);
       }
       return;
     }
@@ -178,6 +240,8 @@
       const start=state.page*pageSize;
       matches.forEach((card,index)=>{
         card.hidden=index<start||index>=start+pageSize;
+        const cover=$(".diagram-tile img",card);
+        if(cover&&!card.hidden)cover.loading="eager";
         if(animate&&!card.hidden&&fxOn()&&card.animate)
           card.animate([{opacity:.25,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],
             {duration:260,delay:Math.min((index-start)*35,175),easing:"ease-out"});
