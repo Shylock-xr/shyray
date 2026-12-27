@@ -1,0 +1,14 @@
+---
+import Search from "@/components/Search.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { menuLinks, siteConfig } from "@/site.config";
+import profile from "../../../content/site.json";
+---
+<header class="mast" id="main-header">
+  <a href="/" class="wordmark"><img src="/icon.svg" width="35" height="35" alt="" />{siteConfig.title}</a>
+  <nav aria-label="Main">{menuLinks.map(link=>
+    <a href={link.path} aria-current={Astro.url.pathname.startsWith(link.path) ? "page" : undefined}>{link.title}</a>)}
+  </nav>
+  <div class="tools"><Search/><ThemeToggle/></div>
+  {profile.samplePreview && <p class="sample-caption">Preview · Draft edition</p>}
+</header>

@@ -1,0 +1,11 @@
+---
+import Base from "@/layouts/Base.astro";
+import ArticleList from "@/components/ArticleList.astro";
+import {getAllPosts} from "@/data/post";
+import {collectionDateSort} from "@/utils/date";
+const posts=(await getAllPosts()).sort(collectionDateSort);
+---
+<Base meta={{title:"Articles"}}>
+ <div class="sectionline"><h1>Articles</h1><a href="/tags/">Browse tags →</a></div>
+ <ArticleList posts={posts}/>
+</Base>

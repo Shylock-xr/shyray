@@ -1,0 +1,15 @@
+---
+import Base from "@/layouts/Base.astro";
+import profile from "../../content/site.json";
+---
+<Base meta={{title:"About"}}>
+ <article class="prose" data-pagefind-body>
+  <h1>Hi, I’m {profile.author}.</h1>
+  <p>{profile.about}</p>
+  <h2>How to read this notebook</h2>
+  <p><a href="/posts/">Articles</a> follow one question from the first observation to a worked example. <a href="/notes/">Notes</a> are short reminders for the next time I reach the same problem. <a href="/projects/">Projects</a> collect the tools and code behind the examples.</p>
+  <p>Try matching the two agents’ budgets in <a href="/posts/rsi-improver/">the RSI article</a>, or change the reply length in <a href="/posts/first-token-latency/">the latency comparison</a>.</p>
+  <p>The four research articles use worked examples and public sources. The earlier articles, short notes and Run Ledger project are sample content.</p>
+  {profile.github && <p><a href={profile.github}>Find me on GitHub ↗</a></p>}
+ </article>
+</Base>

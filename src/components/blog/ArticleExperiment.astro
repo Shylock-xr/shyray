@@ -1,0 +1,106 @@
+---
+interface Props { kind: "rsi" | "cache" | "latency" | "draft" }
+const { kind } = Astro.props;
+const content = {
+  rsi: {
+    title: "Which agent wins?",
+    label: "Attempts per task",
+    series: ["Original", "Edited"],
+    defaults: ["4 / 12", "7 / 12"],
+    widths: [100/3, 700/12],
+    note: "The edited agent solves 3 more tasks with four times the attempt budget.",
+  },
+  cache: {
+    title: "FP16 cache for one sequence",
+    label: "Cached positions",
+    series: ["KV payload", "Example budget"],
+    defaults: ["896 MiB", "700 MiB"],
+    widths: [100, 78.125],
+    note: "The cache exceeds the example budget by 196 MiB.",
+  },
+  latency: {
+    title: "Time until the last token",
+    label: "Output length",
+    series: ["A · 25 tok/s", "B · 50 tok/s"],
+    defaults: ["680 ms", "1,060 ms"],
+    widths: [6800/106, 100],
+    note: "A finishes 380 ms earlier.",
+  },
+  draft: {
+    title: "Is the draft worth the wait?",
+    label: "Acceptance probability",
+    series: ["Baseline time¹", "Draft + verify"],
+    defaults: ["55.5 ms", "57.0 ms"],
+    widths: [55.462/57*100, 100],
+    note: "0.97× baseline throughput at 2.77 expected tokens per round.",
+  },
+}[kind];
+const ranges = {
+  cache: [1,32,8], latency: [1,128,12], draft: [0,100,70],
+};
+const [min,max,start] = kind==="rsi" ? [0,0,0] : ranges[kind];
+---
+<article-experiment data-kind={kind} data-pagefind-ignore>
+ <div class="lab-heading"><strong>{content.title}</strong><span>{kind==="cache"?"Estimate":"Illustration"}</span></div>
+ {kind==="rsi" ? (
+  <label class="lab-control">{content.label}
+   <select data-budget>
+    <option value="mixed">Original 1 · Edited 4</option>
+    <option value="one">1 attempt each</option>
+    <option value="four">4 attempts each</option>
+   </select>
+  </label>
+ ) : (
+  <div>
+   {kind==="draft" && <label class="lab-control">Draft length
+    <select data-depth>
+     <option value="2">2 tokens</option>
+     <option value="4" selected>4 tokens</option>
+     <option value="8">8 tokens</option>
+    </select>
+   </label>}
+   <label class="lab-slider">
+    <span>{content.label}</span>
+    <span data-value>{kind==="cache"?"8,192":kind==="latency"?"12 tokens":"70%"}</span>
+    <input type="range" min={min} max={max} step="1" value={start} aria-label={content.label} />
+   </label>
+  </div>
+ )}
+ <div class="lab-series" aria-live="polite" aria-atomic="true">
+  {content.series.map((name,i)=><div class="lab-row">
+   <span>{name}</span>
+   <span class="lab-bar" aria-hidden="true"><i style={{width:content.widths[i]+"%"}}></i></span>
+   <b>{content.defaults[i]}</b>
+  </div>)}
+  <p data-result>{content.note}</p>
+ </div>
+ {kind==="draft" && <small>¹ Time for ordinary decoding to emit the same expected number of tokens.</small>}
+</article-experiment>
+<script is:inline defer src="/article-lab.js"></script>
+<style>
+ article-experiment{display:block;max-width:100%;margin:0 0 1.8rem;padding:1.25rem 1.45rem 1.15rem;border-block:1px solid color-mix(in srgb,var(--color-accent) 23%,transparent);background:color-mix(in srgb,var(--color-accent) 5%,transparent);line-height:1.52}
+ .lab-heading,.lab-control,.lab-slider{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+ .lab-heading{margin-bottom:1rem}
+ .lab-heading strong{font-weight:635;font-size:1.15rem;letter-spacing:-.02em;color:var(--color-accent-2)}
+ .lab-heading span{font: .73rem var(--mono);color:var(--color-muted);text-transform:uppercase;letter-spacing:.09em}
+ .lab-control,.lab-slider{font-size:.92rem;margin-bottom:.8rem}
+ .lab-control select{font-size:.9rem;max-width:100%;border:1px solid var(--rule);border-radius:5px;background:var(--color-global-bg);padding:.35rem .55rem;cursor:pointer;color:var(--color-global-text)}
+ .lab-slider [data-value]{font:600 .9rem var(--mono);color:var(--color-link)}
+ input[type=range]{width:100%;height:1.4rem;cursor:pointer;accent-color:var(--color-accent)}
+ .lab-series{padding-top:.85rem;border-top:1px solid var(--rule)}
+ .lab-row{display:grid;grid-template-columns:8.5rem 1fr 6.5rem;align-items:center;gap:1rem;font-size:.92rem;margin-bottom:.65rem}
+ .lab-row b{font:600 .9rem var(--mono);text-align:right;white-space:nowrap}
+ .lab-bar,.lab-bar i{border-radius:3px;display:block;height:.65rem}
+ .lab-bar{background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
+ .lab-bar i{background:var(--color-accent)}
+ .lab-row:nth-child(2) i{background:var(--signal)}
+ p{font-size:.95rem;margin-top:1rem}
+ small{display:block;font-size:.8rem;margin-top:.5rem;color:var(--color-muted)}
+ @media(max-width:560px){
+  article-experiment{padding:1rem}
+  .lab-row{grid-template-columns:1fr auto;gap:.3rem}
+  .lab-bar{grid-row:2;grid-column:1 / -1}
+  .lab-control select{min-height:2.5rem;width:100%}
+  .lab-heading{align-items:flex-start;flex-direction:column-reverse}
+ }
+</style>

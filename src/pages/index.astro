@@ -1,0 +1,31 @@
+---
+import {getCollection} from "astro:content";
+import Base from "@/layouts/Base.astro";
+import ArticleList from "@/components/ArticleList.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import {getAllPosts} from "@/data/post";
+import {collectionDateSort} from "@/utils/date";
+const posts=(await getAllPosts()).sort(collectionDateSort).slice(0,5);
+const notes=(await getCollection("note")).sort(collectionDateSort).slice(0,3);
+const projects=(await getCollection("project")).sort((a,b)=>a.data.order-b.data.order).slice(0,3);
+---
+<Base meta={{title:"Latest articles"}}>
+ <section>
+  <div class="sectionline"><h1>Latest articles</h1><a href="/posts/">All articles →</a></div>
+  <ArticleList posts={posts} lead/>
+ </section>
+ <div class="columns">
+  {notes.length>0 && <section>
+   <h2><a href="/notes/">Notes <span>↗</span></a></h2>
+   {notes.map(n=><a class="small-entry" href={`/notes/${n.id}/`}>
+    <FormattedDate date={n.data.publishDate}/><h3>{n.data.title}</h3>
+   </a>)}
+  </section>}
+  {projects.length>0 && <section>
+   <h2><a href="/projects/">Projects <span>↗</span></a></h2>
+   {projects.map(p=><a class="small-entry" href={`/projects/${p.id}/`}>
+    <div class="stack">{p.data.stack.join(" / ")}</div><h3>{p.data.title}</h3><p>{p.data.description}</p>
+   </a>)}
+  </section>}
+ </div>
+</Base>

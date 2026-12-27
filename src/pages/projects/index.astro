@@ -1,0 +1,13 @@
+---
+import Base from "@/layouts/Base.astro";
+import {getCollection} from "astro:content";
+const projects=(await getCollection("project")).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base meta={{title:"Projects"}}>
+ <div class="sectionline"><h1>Projects</h1></div>
+ {projects.length===0 && <p class="mt-8">New projects will appear here.</p>}
+ {projects.map(p=><a class="story" href={`/projects/${p.id}/`}>
+  <div><div class="stack">{p.data.stack.join(" / ")}</div>
+  <h2>{p.data.title} ↗</h2><p>{p.data.description}</p></div>
+ </a>)}
+</Base>

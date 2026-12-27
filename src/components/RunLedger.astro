@@ -1,0 +1,49 @@
+---
+const jobs = ["A", "B", "C", "D"];
+const outcomes = [
+  ["pass", "Pass"],
+  ["retry", "Fail → pass"],
+  ["fail", "Fail"],
+  ["twice", "Fail → fail"],
+  ["idle", "Not started"],
+];
+const initial = ["pass", "retry", "fail", "idle"];
+---
+<run-ledger data-pagefind-ignore>
+  <div class="ledger-heading">
+    <h2>Four planned jobs</h2>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="ledger-fields">
+    {jobs.map((job,i) => <label>Job {job}
+      <select>
+        {outcomes.map(([key,text]) => <option value={key} selected={key === initial[i]}>{text}</option>)}
+      </select>
+    </label>)}
+  </div>
+  <div class="ledger-results" aria-live="polite" aria-atomic="true">
+    <div>Jobs completed <strong data-jobs>2 / 4</strong><progress aria-label="Jobs completed" max="4" value="2"></progress></div>
+    <div>Attempts passed <strong data-attempts>2 / 4</strong><progress aria-label="Attempts passed" max="4" value="2"></progress></div>
+    <p data-summary>Unfinished: C · Never started: D</p>
+  </div>
+  <p>Try setting job C to “Fail → pass”. One more job finishes, at the cost of one extra attempt.</p>
+</run-ledger>
+<script is:inline src="/ledger.js" defer></script>
+<style>
+  run-ledger{display:block;border-block:1px solid var(--rule);padding:1.45rem 0;margin-bottom:2.25rem}
+  .ledger-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  h2{font-size:1.24rem;font-weight:640;letter-spacing:-.025em}
+  button{font-weight:600;color:var(--color-link);cursor:pointer;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+  .ledger-fields,.ledger-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.15rem 0}
+  .ledger-fields label,.ledger-results p{font: .85rem/1.5 var(--mono);color:var(--color-muted)}
+  select{display:block;width:100%;font: .96rem/1.4 "Segoe UI",system-ui,sans-serif;border:1px solid var(--rule);border-radius:6px;padding:.55rem .35rem;margin-top:.3rem;color:var(--color-global-text);background:var(--color-global-bg)}
+  .ledger-results{grid-template-columns:1fr 1fr;gap:1.25rem 2rem}
+  .ledger-results strong{float:right;font-family:var(--mono);color:var(--color-accent)}
+  progress{width:100%;display:block;height:.58rem;appearance:none;border:none;border-radius:8px;overflow:hidden;margin-top:.6rem;background:var(--rule)}
+  progress::-webkit-progress-bar{background:transparent}
+  progress::-webkit-progress-value{background:var(--color-accent)}
+  progress::-moz-progress-bar{background:var(--color-accent)}
+  .ledger-results p{grid-column:1/-1}
+  run-ledger>p{font-size:.95rem}
+  @media(max-width:630px){.ledger-fields{grid-template-columns:1fr 1fr}.ledger-results{grid-template-columns:1fr;gap:1rem}}
+</style>

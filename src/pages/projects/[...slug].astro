@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import RunLedger from "@/components/RunLedger.astro";
+import {getCollection,render,type CollectionEntry} from "astro:content";
+export async function getStaticPaths(){
+ return (await getCollection("project")).map(project=>({params:{slug:project.id},props:{project}}));
+}
+interface Props{project:CollectionEntry<"project">}
+const {project}=Astro.props;
+const {title,description,repo,demo,stack}=project.data;
+const {Content}=await render(project);
+---
+<Base meta={{title,description}}>
+ <article data-pagefind-body>
+  <a class="backlink" href="/projects/">← Projects</a>
+  <h1 class="title">{title}</h1>
+  <div class="stack">{stack.join(" / ")}</div>
+  <p class="my-5">{description}</p>
+  {(repo || demo) && <div class="flex gap-4 mb-8">
+   {repo && <a class="cactus-link" href={repo}>Source code ↗</a>}
+   {demo && <a class="cactus-link" href={demo}>Try demo ↗</a>}
+  </div>}
+  {project.id === "run-ledger" && <RunLedger/>}
+  <div class="prose max-w-none"><Content/></div>
+ </article>
+</Base>
