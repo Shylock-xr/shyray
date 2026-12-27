@@ -51,14 +51,27 @@
   }
   window.addEventListener("scroll",queueMove,{passive:true});
   window.addEventListener("resize",queueMove);
+  function scaleFigure(viewer,zoom){
+    viewer.classList.toggle("magnified",zoom);
+    const control=$("[data-magnify]",viewer);
+    control.setAttribute("aria-pressed",String(zoom));
+    control.title=zoom?"Zoom out":"Zoom in";
+    control.setAttribute("aria-label",control.title);
+    $(".diagram-full",viewer).scrollTo(0,0);
+  }
   document.addEventListener("click",e=>{
+    const zoom=e.target.closest("[data-magnify],.diagram-full img");
+    if(zoom){
+      const viewer=zoom.closest(".diagram-viewer");
+      scaleFigure(viewer,!viewer.classList.contains("magnified"));
+      return;
+    }
     const trigger=e.target.closest("[data-zoom-figure]");
     if(trigger){
       const viewer=trigger.closest(".paper-card,.prose")?.querySelector(".diagram-viewer");
       if(viewer&&!viewer.open){
         viewer.showModal();
-        const scroller=viewer.querySelector(".diagram-full");
-        if(scroller)scroller.scrollLeft=0;
+        scaleFigure(viewer,false);
       }
       return;
     }
@@ -99,7 +112,7 @@
   });
   const stored=load("saved",[]);
   const saved = new Set(Array.isArray(stored)?stored:[]);
-  let state={term:"",topic:"",day:"",onlySaved:false,month:null};
+  let state={term:"",topic:"",day:"",onlySaved:false,month:null,page:0};
   const dtShort=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   const dateKey=d=>d.toISOString().slice(0,10);
   const dateFor=s=>new Date(s+"T00:00:00Z");
@@ -110,6 +123,9 @@
     home.dataset.ready="true";
     const input=$("#local-find",home);
     const cards=$$("[data-story]",home);
+    const pager=$("[data-pager]",home);
+    const pageSize=8;
+    let matches=[];
     const dates=new Map();
     for(const c of cards)dates.set(c.dataset.day,(dates.get(c.dataset.day)||0)+1);
     const latest=cards[0]?.dataset.day;
@@ -141,9 +157,10 @@
         d.setUTCDate(d.getUTCDate()+1);
       }
     }
-    function redraw(animate=false){
+    function redraw(animate=false,keepPage=false){
+      if(!keepPage)state.page=0;
       const words=state.term.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      let count=0;
+      matches=[];
       const filtered=words.length || state.topic || state.day || state.onlySaved;
       for(const card of cards){
         const data=card.dataset, bookmarked=saved.has(data.story);
@@ -154,11 +171,21 @@
         const matched=(!state.onlySaved||bookmarked)&&(!state.day||data.day===state.day)&&
           (!state.topic||data.tags.split(" ").includes(state.topic))&&words.every(k=>data.query.includes(k));
         card.hidden=!matched;
-        if(matched){
-          if(animate&&fxOn()&&card.animate)card.animate([{opacity:.25,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,delay:Math.min(count*35,175),easing:"ease-out"});
-          count++;
-        }
+        if(matched)matches.push(card);
       }
+      const count=matches.length, pages=Math.ceil(count/pageSize);
+      state.page=Math.max(0,Math.min(state.page,pages-1));
+      const start=state.page*pageSize;
+      matches.forEach((card,index)=>{
+        card.hidden=index<start||index>=start+pageSize;
+        if(animate&&!card.hidden&&fxOn()&&card.animate)
+          card.animate([{opacity:.25,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],
+            {duration:260,delay:Math.min((index-start)*35,175),easing:"ease-out"});
+      });
+      pager.hidden=pages<2;
+      $("[data-page-info]",pager).textContent=(start+1)+"–"+Math.min(count,start+pageSize)+" of "+count;
+      $('[data-step="-1"]',pager).disabled=!state.page;
+      $('[data-step="1"]',pager).disabled=state.page>=pages-1;
       const total=cards.filter(c=>saved.has(c.dataset.story)).length;
       $("[data-count]",home).textContent=String(total);
       $("[data-saved-filter]",home).setAttribute("aria-pressed",String(state.onlySaved));
@@ -167,7 +194,7 @@
       for(const d of $$("[data-date]",home))d.setAttribute("aria-pressed",String(d.dataset.date===state.day));
       const info=$(".filter-note",home);
       info.hidden=!filtered;
-      $("span",info).textContent=[count===1?"1 article":count+" articles",state.topic,state.day?dtShort.format(dateFor(state.day)):""].filter(Boolean).join(" · ");
+      $("span",info).textContent=[count===1?"1 article":count+" articles",$('[data-topic][aria-pressed="true"]',home)?.textContent,state.day?dtShort.format(dateFor(state.day)):""].filter(Boolean).join(" · ");
       $("#feed-title",home).textContent=state.onlySaved?"Saved articles":filtered?"Articles":"Latest articles";
       const empty=$(".nothing",home);
       empty.hidden=count>0;
@@ -184,16 +211,20 @@
     home.addEventListener("click",e=>{
       const b=e.target.closest("button");if(!b)return;
       const v=b.dataset;
-      if("shuffle" in v){
-        const choices=cards.filter(c=>!c.hidden);
-        const pool=choices.length?choices:cards;
+      if(v.step){
+        state.page+=Number(v.step);
+        redraw(true,true);
+        jump();
+        $(".paper-card:not([hidden]) .article-open",home)?.focus({preventScroll:true});
+      }else if("shuffle" in v){
+        const pool=matches.length?matches:cards;
         if(pool.length)$("a.article-open",pool[Math.floor(Math.random()*pool.length)]).click();
       }else if(v.save){
         const was=saved.has(v.save);
         if(was)saved.delete(v.save);else saved.add(v.save);
         const stored=save("saved",[...saved]);
         toast(was?"Removed from saved":stored?"Saved in this browser":"Saved for this session");
-        redraw();
+        redraw(false,true);
       }else if("savedFilter" in v){state.onlySaved=!state.onlySaved;redraw(true)}
       else if("clear" in v){state.term="";input.value="";redraw(true);input.focus()}
       else if("resetAll" in v){clear();redraw(true)}
@@ -202,7 +233,7 @@
       else if(v.date){state.day=state.day===v.date?"":v.date;redraw(true);jump()}
       else if("recent" in v&&latest){clear();state.day=latest;state.month=monthFor(latest);drawCalendar();redraw(true);jump()}
     });
-    drawCalendar();redraw();
+    drawCalendar();redraw(false,true);
     if (fxOn() && home.animate) {
       $$(".winter-copy,.finder,.bio,.feedtop,.paper-card:not([hidden]),sky-player",home).forEach((el,i)=>{
         if(!el.animate || el.getBoundingClientRect().top>innerHeight+100)return;

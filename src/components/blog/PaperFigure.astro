@@ -1,0 +1,58 @@
+---
+import Ink from "@/components/Ink.astro";
+import type { Study } from "@/data/research";
+interface Props { study: Study; compact?: boolean }
+const { study,compact=false }=Astro.props;
+const {label,author,figure:f,track}=study;
+const tag=f ? label+" · Fig. "+f.num : label;
+const title=author+" · "+study.date.slice(0,4);
+const src=f?.src;
+const target=f?.ref||study.landing;
+---
+{compact && src && f && (
+ <button type="button" class="diagram-tile" data-track={track} data-zoom-figure aria-haspopup="dialog" aria-label={"Enlarge "+tag+" by "+author} title={tag+" · "+title+" · "+f.license}>
+  <strong>{label}</strong>
+  <img src={src} alt="" loading="lazy" decoding="async"/>
+  <span>Fig. {f.num} <Ink name="search" size={14}/></span>
+ </button>
+)}
+{compact && !src && (
+ <a class="diagram-tile linked-paper" data-track={track} href={target} target="_blank" rel="noopener noreferrer" aria-label={"View "+tag+" in the original paper"} title={study.title}>
+  <span class="sheet-glyph"><Ink name="book" size={24}/></span>
+  <b>{label}</b>
+  <span>{f?"View Fig. "+f.num:"View paper"} <Ink name="link" size={14}/></span>
+ </a>
+)}
+{!compact && (
+ <section class="paper-note" aria-label="Source paper">
+  {study.note && <p>{study.note}</p>}
+  {src && f && <figure>
+    <button type="button" data-zoom-figure class="diagram-inline" aria-label={"Enlarge "+tag} aria-haspopup="dialog">
+     <img src={src} alt={f.alt} loading="lazy"/>
+     <span><Ink name="search" size={15}/> Enlarge figure</span>
+    </button>
+    <figcaption><a href={target} target="_blank" rel="noopener noreferrer">{tag}</a> · {title} · <a href={f.licenseUrl} target="_blank" rel="noopener noreferrer">{f.license}</a></figcaption>
+  </figure>}
+  <div class="paper-citation">
+   <small>Source paper</small>
+   <a href={study.landing} target="_blank" rel="noopener noreferrer">{study.title} <Ink name="link" size={15}/></a>
+   <span>{author} · First posted {study.date} on arXiv</span>
+   {f && !src && <a class="remote-figure" href={target} target="_blank" rel="noopener noreferrer">View Figure {f.num} in the original paper ↗</a>}
+  </div>
+ </section>
+)}
+{src && f && <dialog class="diagram-viewer" aria-label={tag} data-pagefind-ignore>
+ <div class="diagram-body">
+  <div class="diagram-bar"><strong>{tag}</strong>
+   <div class="diagram-tools">
+    <button type="button" data-magnify aria-pressed="false" aria-label="Zoom in" title="Zoom in"><Ink name="search" size={18}/></button>
+    <form method="dialog"><button type="submit" aria-label="Close figure"><Ink name="close" size={21}/></button></form>
+   </div>
+  </div>
+  <div class="diagram-full" tabindex="0"><img src={src} alt={f.alt} loading="lazy"/></div>
+  <div class="diagram-credit">
+   <span>{title} · <a href={f.licenseUrl} target="_blank" rel="noopener noreferrer">{f.license}</a></span>
+   <a href={target} target="_blank" rel="noopener noreferrer">View in paper <Ink name="link" size={15}/></a>
+  </div>
+ </div>
+</dialog>}

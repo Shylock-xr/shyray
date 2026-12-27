@@ -1,0 +1,2 @@
+# Preserve the original bytes of published diagrams on every platform.
+public/figures/** binary

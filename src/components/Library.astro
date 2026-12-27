@@ -7,13 +7,16 @@ import profile from "../../content/site.json";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Listening from "@/components/Listening.astro";
 import Ink from "@/components/Ink.astro";
-import DistServeFigure from "@/components/blog/DistServeFigure.astro";
+import PaperFigure from "@/components/blog/PaperFigure.astro";
+import {getStudy} from "@/data/research";
 const posts=(await getAllPosts()).sort(collectionDateSort);
 const notes=(await getCollection("note")).sort(collectionDateSort);
 const projects=(await getCollection("project")).sort((a,b)=>a.data.order-b.data.order);
 const dateId=(date:Date)=>date.toISOString().slice(0,10);
-const allTags=Array.from(new Set(posts.flatMap(p=>p.data.tags)));
-const tagName=(k:string)=>({rsi:"RSI","on-device":"On-device","kv-cache":"KV cache","speculative-decoding":"Speculative decoding"}[k]||k.charAt(0).toUpperCase()+k.slice(1));
+const tags=new Set(posts.flatMap(p=>p.data.tags));
+const allTags=["agents","kv-cache","speculative-decoding","energy","attention","evaluation","latency","memory","quantization","scheduling","npu","python"].filter(t=>tags.has(t));
+const filters=[["track-rsi","RSI & agents"],["track-edge","On-device"],["track-speed","Inference speed"],["interactive","Interactive"]];
+const tagName=(k:string)=>({npu:"NPU",vlm:"VLM",lora:"LoRA",rsi:"RSI","on-device":"On-device","kv-cache":"KV cache","speculative-decoding":"Speculative decoding"}[k]||k.charAt(0).toUpperCase()+k.slice(1));
 const thumbs:Record<string,string>={rsi:"/improver.webp",cache:"/cache.svg",draft:"/draft.svg"};
 const articleCovers:Record<string,string>={"retry-metrics":"/retry.svg","small-test-fixture":"/fixture.svg","reading-a-benchmark":"/benchmark.svg"};
 const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
@@ -66,6 +69,7 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
    <section class="sheet sidebox topics">
     <h2><Ink name="tags"/>Topics</h2>
     <div class="chipgroup">{allTags.map(t=><button type="button" aria-pressed="false" data-topic={t}>{tagName(t)}</button>)}</div>
+    <a class="all-topics" href="/tags/">All tags <Ink name="arrow" size={14}/></a>
    </section>
    <section class="sheet sidebox workbench">
     <h2><Ink name="code"/>Projects</h2>
@@ -77,24 +81,39 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
     <h2 id="feed-title">Latest articles</h2>
     <button class="reading-list" data-saved-filter type="button" aria-pressed="false"><Ink name="mark" size={16}/>Saved <span data-count>0</span></button>
    </div>
+   <div class="quick-topics chipgroup" role="group" aria-label="Research filters">
+    {filters.map(([key,label])=><button type="button" data-topic={key} aria-pressed="false">{label}</button>)}
+   </div>
    <div class="filter-note" hidden><span aria-live="polite"></span><button type="button" data-reset-all>Clear filters</button></div>
    <div class="card-list">
-    {posts.map(({id,data,body},i)=>
-     <article class:list={["sheet paper-card",{"image-start":i%2===1,"has-figure":id==="first-token-latency"}]} data-story={id} data-day={dateId(data.publishDate)} data-tags={data.tags.join(' ')} data-query={[data.title,data.description,...data.tags].join(' ').toLowerCase()}>
+    {posts.map(({id,data,body},i)=>{
+     const study=getStudy(id);
+     return (
+     <article class:list={["sheet paper-card",{"image-start":i%2===1,"has-figure":!!study}]} data-story={id} data-day={dateId(data.publishDate)} data-tags={[...data.tags,study&&"track-"+study.track,data.experiment&&"interactive"].filter(Boolean).join(' ')} data-query={[data.title,data.description,study?.title,study?.author,study?.label,study?.landing,...data.tags].join(' ').toLowerCase()}>
        <a class="article-open" href={`/posts/${id}/`}>
         <div class="card-words">
-         <div class="story-meta"><FormattedDate date={data.publishDate}/><span class="meta-dot"></span><span>{Math.max(1,Math.ceil((body||'').split(/\s+/).length/225))} min read</span></div>
+         <div class="story-meta">
+          {study && !data.experiment
+            ? <span>Paper <FormattedDate date={new Date(study.date)} dateTimeOptions={{timeZone:"UTC"}}/></span>
+            : <FormattedDate date={data.publishDate}/>}
+          <span class="meta-dot"></span><span>{Math.max(1,Math.ceil((body||'').split(/\s+/).length/225))} min read</span>
+         </div>
          <h3>{data.title}</h3><p>{data.description}</p>
          <div class="card-tags">{data.tags.slice(0,2).map(t=><span>{tagName(t)}</span>)}</div>
         </div>
-        {id!=="first-token-latency" && <div class="art-frame">
+        {!study && <div class="art-frame">
          <img src={articleCovers[id]||thumbs[data.experiment||""]||fallback[i%fallback.length]} alt="" width="320" height="320" loading={i<2?"eager":"lazy"}/>
         </div>}
        </a>
-       {id==="first-token-latency" && <DistServeFigure compact/>}
+       {study && <PaperFigure study={study} compact/>}
        <button type="button" class="save-post" data-save={id} aria-label={`Save ${data.title}`} aria-pressed="false" title="Save article"><Ink name="mark" size={17}/></button>
-     </article>)}
+     </article>);})}
    </div>
+   <nav class="feed-pages" data-pager aria-label="Article pages" hidden>
+    <button type="button" data-step="-1" aria-label="Previous page"><Ink name="prev" size={17}/> Prev</button>
+    <span data-page-info aria-live="polite"></span>
+    <button type="button" data-step="1" aria-label="Next page">Next <Ink name="next" size={17}/></button>
+   </nav>
    <div class="sheet nothing" hidden>
     <Ink name="book" size={30}/><h3>No matching articles</h3><p>Try another keyword or choose a different topic.</p>
     <button type="button" data-reset-all>Show all articles</button>

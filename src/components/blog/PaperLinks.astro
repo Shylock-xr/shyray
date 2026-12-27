@@ -1,18 +1,9 @@
 ---
 import Ink from "@/components/Ink.astro";
+import {getStudy} from "@/data/research";
 interface Props {id:string;compact?:boolean}
 const {id,compact=false}=Astro.props;
-type Paper={name:string;pdf:string};
-const papers:Record<string,Paper[]>={
- "rsi-improver":[
-  {name:"Self-Taught Optimizer (STOP)",pdf:"https://arxiv.org/pdf/2310.02304"},
-  {name:"Darwin Gödel Machine",pdf:"https://arxiv.org/pdf/2505.22954"},
- ],
- "on-device-kv-cache":[{name:"Qwen3 Technical Report",pdf:"https://arxiv.org/pdf/2505.09388"}],
- "first-token-latency":[{name:"DistServe",pdf:"https://arxiv.org/pdf/2401.09670v3"}],
- "speculative-decoding-cost":[{name:"Fast Inference from Transformers via Speculative Decoding",pdf:"https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf"}],
-};
-const sources=papers[id]??[];
+const sources=getStudy(id)?.papers??[];
 ---
 {sources.length>0 && <div class:list={["paper-links",{compact}]} data-pagefind-ignore>
  {sources.map(({name,pdf})=>

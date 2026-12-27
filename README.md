@@ -28,10 +28,12 @@ Change the hero and introduction in `src/components/Library.astro`. The winter p
 
 Replace `public/avatar.webp` with a square image to change the author portrait. The circle is applied in CSS.
 
-Search on the home page covers titles, summaries and tags. Use the magnifying glass in the header for Pagefind. Bookmarks and the effects setting use local storage. The player synthesizes three instrumental pieces on demand with the Web Audio API and stops when leaving the homepage.
+Search on the home page includes article titles, summaries, tags, referenced paper titles, author credits and arXiv IDs. The feed displays eight matches per page. Use the magnifying glass in the header for Pagefind. Bookmarks and the effects setting use local storage. The player synthesizes three instrumental pieces on demand with the Web Audio API and stops when leaving the homepage.
 
 ## Credits
 
-The DistServe diagram in `public/distserve-fig6.svg` is [Figure 6, DistServe Runtime System Architecture](https://arxiv.org/html/2401.09670v3#S4.F6), by Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin and Hao Zhang. It is reproduced unchanged from [the arXiv v3 SVG](https://arxiv.org/html/2401.09670v3/architecture.svg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The figure retains its own license. Paper links for the article list and article pages are in `src/components/blog/PaperLinks.astro`.
+The DistServe diagram in `public/distserve-fig6.svg` is [Figure 6, DistServe Runtime System Architecture](https://arxiv.org/html/2401.09670v3#S4.F6), by Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin and Hao Zhang. It is reproduced unchanged from [the arXiv v3 SVG](https://arxiv.org/html/2401.09670v3/architecture.svg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The figure retains its own license. The source links and figure credits are in [the research index](src/data/research.json), keyed by article slug.
+
+Each image under `public/figures` retains the license of the cited paper, separate from the repository software license. See the corresponding index entry for authorship, original figure location and license terms. Figures are reproduced as published or rendered from the original PDFs. Some are licensed for noncommercial use only. For papers with no explicit reuse license, the article links out to the figure or paper. To add a reading, place a Markdown file in `content/posts` and add its source metadata to the index. Omit `figure.src` for link-only references.
 
 Adapted from [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus/tree/a6f7485cf89de38cea647a1809691fd23c4dfb5c) by Chris Williams under the [MIT license](LICENSE). This edition includes a project collection, a new homepage, sample writing, an interactive example and Cloudflare Pages configuration.

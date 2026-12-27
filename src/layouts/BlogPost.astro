@@ -5,7 +5,8 @@ import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
 import ArticleExperiment from "@/components/blog/ArticleExperiment.astro";
 import PaperLinks from "@/components/blog/PaperLinks.astro";
-import DistServeFigure from "@/components/blog/DistServeFigure.astro";
+import PaperFigure from "@/components/blog/PaperFigure.astro";
+import {getStudy} from "@/data/research";
 import WebMentions from "@/components/blog/webmentions/index.astro";
 
 import BaseLayout from "./Base.astro";
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const study = getStudy(post.id);
 const { ogImage, title, description, updatedDate, publishDate } = post.data;
 const socialImage = ogImage;
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
@@ -42,7 +44,7 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 				class="prose w-full max-w-none prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-muted prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>
 				<slot />
-				{post.id === "first-token-latency" && <DistServeFigure />}
+				{study && <PaperFigure study={study} />}
 				<WebMentions />
 			</div>
 		</div>
