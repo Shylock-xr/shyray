@@ -6,6 +6,10 @@ import SkipLink from "@/components/SkipLink.astro";
 import ThemeProvider from "@/components/ThemeProvider.astro";
 import { siteConfig } from "@/site.config";
 import type { SiteMeta } from "@/types";
+import "@/styles/ice.css";
+import "@/styles/ice-responsive.css";
+import "@/styles/papers.css";
+import Ink from "@/components/Ink.astro";
 
 interface Props {
 	meta: SiteMeta;
@@ -22,7 +26,7 @@ const {
 		<ThemeProvider />
 	</head>
 	<body
-		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-[896px] flex-col px-5 font-sans text-base font-normal antialiased sm:px-8"
+		class="frost-site bg-global-bg text-global-text flex min-h-screen flex-col antialiased"
 	>
 		<SkipLink />
 		<Header />
@@ -30,5 +34,8 @@ const {
 			<slot />
 		</main>
 		<Footer />
+		<button class="float-up" aria-label="Back to top" title="Back to top" type="button" data-up hidden><Ink name="up"/></button>
+		<div class="sky-toast" role="status" aria-live="polite"></div>
+		<script is:inline src="/frost.js" defer></script>
 	</body>
 </html>

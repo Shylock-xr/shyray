@@ -1,0 +1,53 @@
+.feed .story{display:block}
+.story-entry{display:flex;align-items:center;justify-content:space-between;gap:1.9rem}
+.paper-links{display:flex;align-items:center;flex-wrap:wrap;gap:.52rem .8rem;margin-top:1rem;font-size:.86rem}
+.paper-links a,.diagram-credit>a,.diagram-inline span,.diagram-tile span{display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.paper-links a{padding:.48rem .75rem;color:var(--ice-blue);background:var(--ice-tint);border-radius:11px;font-weight:600;line-height:1.4}
+.paper-links a:hover{color:var(--ice-sheet);background:var(--ice-blue)}
+.paper-links>span{color:var(--ice-muted)}
+.paper-links.compact{margin-top:.75rem;font-size:.8rem}
+.paper-links.compact a{padding:.32rem .55rem}
+.paper-card.has-figure{display:grid;grid-template-columns:minmax(0,1fr) 32%}
+.paper-card.has-figure.image-start{grid-template-columns:32% minmax(0,1fr)}
+.paper-card.has-figure .article-open{display:flex;min-width:0}
+.image-start .diagram-tile{order:-1}
+.diagram-tile{min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.65rem;padding:.95rem .55rem .8rem;color:#204366;background:radial-gradient(#6f92bf2b .8px,transparent .9px) 0 0 / 11px 11px,linear-gradient(145deg,#f3f8fe,#dce9fa);container-type:inline-size}
+.diagram-tile strong{width:100%;padding-right:2rem;text-align:center;font:700 clamp(.85rem,11.2cqi,1.23rem)/1.3 var(--ice-serif);letter-spacing:-.02em}
+.image-start .diagram-tile strong{padding-right:0;padding-left:2rem}
+.diagram-tile img{width:100%;max-width:220px;height:auto;background:#fff;border-radius:8px;padding:.45rem;box-shadow:0 4px 14px #1a34591a;transition:transform .25s}
+.diagram-tile span{font-size:.74rem;line-height:1.4;font-weight:600;color:#34587a}
+.diagram-tile:hover img{transform:scale(1.035)}
+body.frost-site [data-zoom-figure]{cursor:zoom-in}
+body.frost-site .diagram-tile:focus-visible{outline-offset:-4px}
+@container(max-width:126px){
+ .diagram-tile strong,.image-start .diagram-tile strong{padding:1.8rem 0 0}
+ .diagram-tile img{padding:4px}
+}
+@media(max-width:504px){
+ .diagram-tile{padding:.6rem .32rem .8rem}
+ .diagram-tile strong{font-size:.78rem}
+ .diagram-tile span{font-size:.67rem}
+ .paper-links{font-size:.8rem}
+}
+#main .paper-note{margin-top:2rem;padding-top:1.55rem;border-top:1px solid var(--ice-stroke)}
+#main .paper-note h2{margin:0 0 .75rem}
+#main .paper-note figure{margin:1.25rem 0 0}
+#main .paper-note figcaption{margin:.7rem 0 0;font-size:.88rem;line-height:1.65;color:var(--ice-muted);font-style:normal}
+#main .diagram-inline{display:block;width:100%;background:#fff;padding:clamp(.8rem,3vw,1.65rem) clamp(.8rem,3vw,1.65rem) .65rem;border:1px solid var(--ice-stroke);border-radius:16px}
+#main .diagram-inline img,#main .diagram-full img{display:block;width:100%;height:auto;margin:0}
+#main .diagram-inline span{color:#2c5686;font-size:.82rem;font-weight:550;margin-top:1rem}
+html:has(.diagram-viewer[open]){overflow:hidden}
+#main .diagram-viewer{position:fixed;inset:0;margin:auto;padding:0;width:min(1000px,95vw);max-width:95vw;max-height:92dvh;background:var(--ice-sheet);color:var(--ice-ink);border:none;border-radius:18px;box-shadow:0 10px 60px #04122844;overflow:auto;overscroll-behavior:contain}
+.diagram-viewer::backdrop{background:#061a31aa;backdrop-filter:blur(6px)}
+.diagram-bar,.diagram-credit{display:flex;justify-content:space-between;gap:.6rem 1rem;align-items:center;flex-wrap:wrap;padding:.85rem 1.25rem}
+#main .diagram-bar strong{font:700 1.1rem/1.3 var(--ice-serif);color:var(--ice-ink)}
+.diagram-bar button{width:34px;height:34px;display:grid;place-items:center;color:var(--ice-ink);background:var(--ice-tint);border-radius:50%}
+.diagram-full{overflow:auto;background:white;padding:1rem;overscroll-behavior-x:contain}
+#main .diagram-full img{min-width:535px}
+#main .diagram-credit{font-size:.85rem;line-height:1.5;color:var(--ice-muted)}
+#main .diagram-credit a{color:var(--ice-blue);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){
+ .diagram-credit,.diagram-bar{padding:.7rem .95rem}
+ .diagram-full{padding:.8rem}
+ .diagram-full:after{content:"Scroll sideways to see the full figure";position:sticky;left:0;display:block;font-size:.77rem;color:#44576e;text-align:center;margin-top:.7rem}
+}

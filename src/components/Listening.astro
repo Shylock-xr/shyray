@@ -1,0 +1,158 @@
+<sky-player role="region" aria-label="Focus music" data-track="0" data-pagefind-ignore>
+  <div class="record-row">
+    <div class="record" aria-hidden="true">
+      <svg viewBox="0 0 64 64" class="sleeve" fill="none">
+        <rect width="64" height="64" fill="var(--sky)" />
+        <circle cx="35" cy="19" r="15" fill="var(--glow)" opacity=".22" />
+        <circle cx="35" cy="19" r="10" fill="var(--moon)" />
+        <path d="M0 36 15 24l6 4 6-7 8 8 5-5 6 3 7-7 11 10v15H0Z" fill="var(--ridge)" />
+        <path d="M21 28l6-7 5 5-5-2-1 2-1-1-4 4ZM45 28l8-8 4 4-5-1-1 2-1-1Z" fill="#ecf8ff" opacity=".9" />
+        <path d="m0 25 10 6 8 1 12 8 12-3 5-5 7-1 10-6v24H0Z" fill="#29547e" />
+        <path d="M0 38h64v26H0Z" fill="var(--lake)" />
+        <path d="M0 33q5 1 11 5l9 1 8 5H0Zm64-4-11 7-5 1-7 4h23Z" fill="#163854" />
+        <path d="M29 39h11m-12 3h13m-9 3h5m-8 3h11m-9 3h6m-4 4h3" stroke="var(--moon)" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M10 47h10m20 6h13m-34 1h6m23-8h8M15 16h6m-3-3v6m31-7h4m-2-2v4" stroke="#f3fbff" stroke-width="1.1" stroke-linecap="round" opacity=".82" />
+      </svg>
+    </div>
+    <div class="record-label">
+      <span class="label"><i></i>Focus music</span>
+      <div aria-live="polite" aria-atomic="true">
+        <strong data-title>Moonrise</strong>
+        <span data-instruments>Piano &amp; bells</span>
+      </div>
+    </div>
+  </div>
+  <div class="scrubber">
+    <span data-current>0:00</span>
+    <input type="range" aria-label="Playback position" min="0" max="84" value="0" step="0.1" data-position />
+    <span data-length>1:24</span>
+  </div>
+  <div class="controls">
+    <button type="button" data-repeat aria-label="Repeat track" title="Repeat track" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V9a4 4 0 0 1 4-4h13l-3-3m3 3-3 3m4 5v2a4 4 0 0 1-4 4H4l3 3m-3-3 3-3"/></svg>
+    </button>
+    <button type="button" data-prev aria-label="Previous track" title="Previous track">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 5 8 12l10 7Z"/></svg>
+    </button>
+    <button type="button" data-play aria-label="Play" title="Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="play-mark" d="M7 5a1 1 0 0 1 1.5-.85l12 7a1 1 0 0 1 0 1.7l-12 7A1 1 0 0 1 7 19Z" stroke="none" fill="currentColor"/>
+        <path class="pause-mark" d="M8 5v14m8-14v14" stroke-width="4"/>
+      </svg>
+    </button>
+    <button type="button" data-next aria-label="Next track" title="Next track">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M6 5l10 7-10 7Z"/></svg>
+    </button>
+    <div class="volume">
+      <button type="button" data-mute aria-label="Mute" title="Mute">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="sound-mark" d="M15.5 9q2.5 3 0 6m3-9q5.5 6 0 12"/>
+          <path class="mute-mark" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <div class="volume-tray">
+        <input type="range" aria-label="Music volume" min="0" max="100" value="55" data-level />
+      </div>
+    </div>
+  </div>
+  <div class="notice" role="status"></div>
+</sky-player>
+<script is:inline src="/listening.js" defer></script>
+
+<style>
+  sky-player {
+    --paper: #fff;
+    --ink: #1e3851;
+    --quiet: #567089;
+    --accent: #336eb0;
+    --groove: #dce9f6;
+    --sky: #548cc8;
+    --glow: #f7eac3;
+    --moon: #fff4cd;
+    --ridge: #97bbde;
+    --lake: #699fca;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+    padding: 1.2rem clamp(.8rem, 1.4vw, 1.2rem) 1rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 11%, transparent);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 8px 30px #204b7810;
+    font: 400 .84rem/1.4 "Segoe UI", system-ui, sans-serif;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(html[data-theme="dark"]) sky-player {
+    --paper: #17283c;
+    --ink: #edf6ff;
+    --quiet: #afc7e1;
+    --accent: #8fc4ff;
+    --groove: #354c64;
+  }
+  sky-player[data-track="1"] { --sky:#7aa9c4; --moon:#f6ffff; --ridge:#acc8db; --lake:#67a6bf }
+  sky-player[data-track="2"] { --sky:#e9ae8f; --moon:#fff6be; --ridge:#a298aa; --lake:#819fbd }
+  .record-row,.scrubber,.controls,.label,.volume { display:flex; align-items:center }
+  .record-row { gap:clamp(.7rem, 6.5cqi, 1.1rem) }
+  .record {
+    display:grid;
+    place-items:center;
+    flex:none;
+    position:relative;
+    width:clamp(54px, 33cqi, 76px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:
+      repeating-radial-gradient(circle, #cfe8ff25 0 .55px, transparent .85px 2px),
+      conic-gradient(from 28deg, #14283d, #416788 13%, #132336 28%, #193653 46%, #486787 62%, #132236 76%, #14283d);
+    box-shadow:inset 0 0 0 1.5px #1a3951, 0 4px 9px #14385c26;
+    animation:sky-spin 15s linear infinite paused;
+  }
+  .sleeve { display:block; width:68%; height:68%; border-radius:50%; overflow:hidden }
+  .record::after { content:""; position:absolute; width:4px; height:4px; border-radius:50%; background:#102438; box-shadow:0 0 0 1px #ffffffb0 }
+  [data-playing] .record { animation-play-state:running }
+  .record-label { min-width:0 }
+  .label { gap:.35rem; font:700 .62rem/1.35 "Segoe UI",system-ui,sans-serif; text-transform:uppercase; letter-spacing:.105em; color:var(--accent) }
+  .label i { width:6px; height:6px; border-radius:50%; background:#ef954c; box-shadow:0 0 0 3px #efa35720 }
+  [data-playing] .label i { animation:sky-pulse 2.2s ease-in-out infinite }
+  [data-title] { display:block; margin:.24rem 0 .18rem; color:var(--ink); font:700 clamp(1.02rem, 9.4cqi, 1.29rem)/1.18 Georgia, "Times New Roman", serif; letter-spacing:-.026em }
+  [data-instruments] { display:block; font-size:.76rem; color:var(--quiet) }
+  .scrubber { gap:.55rem; margin:.75rem 0 .45rem; font:500 .69rem/1.2 Consolas,monospace; color:var(--quiet) }
+  input[type=range] { flex:1; min-width:0; width:100%; height:24px; margin:0; border:0; cursor:pointer; appearance:none; background:linear-gradient(to right,var(--accent) 0 var(--pct,0%),var(--groove) var(--pct,0%) 100%) center / 100% 4px no-repeat; border-radius:8px }
+  input[type=range]::-webkit-slider-thumb { appearance:none; background:var(--accent); width:10px; height:10px; border-radius:50%; box-shadow:0 0 0 2px var(--paper) }
+  input[type=range]::-moz-range-thumb { background:var(--accent); width:10px; height:10px; border-radius:50%; border:2px solid var(--paper) }
+  .controls { justify-content:space-between; gap:2px }
+  button { display:grid; place-items:center; height:34px; width:clamp(29px, 17cqi, 36px); border:0; padding:0; border-radius:50%; color:var(--ink); cursor:pointer; background:none; transition:background .18s,color .18s,transform .18s }
+  button svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+  button:hover,button[aria-pressed=true] { color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent) }
+  button:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  button[data-play] { height:42px; width:42px; background:#3978be; color:white; box-shadow:0 4px 12px #246bb637 }
+  button[data-play]:hover { background:#285f9e; transform:scale(1.055) }
+  [data-play] svg { width:21px; height:21px }
+  [data-play]:active,button:active { transform:scale(.93) }
+  .pause-mark,.mute-mark,[data-playing] .play-mark,[data-muted] .sound-mark { display:none }
+  [data-playing] .pause-mark,[data-muted] .mute-mark { display:block }
+  .volume { position:relative }
+  .volume-tray { position:absolute; z-index:2; bottom:100%; right:0; width:118px; max-width:86cqi; padding:4px 12px; background:var(--paper); border:1px solid var(--groove); box-shadow:0 4px 18px #0b244229; border-radius:12px; opacity:0; visibility:hidden; transition:opacity .16s }
+  .volume-tray input { display:block }
+  .volume:hover .volume-tray,.volume:focus-within .volume-tray { opacity:1; visibility:visible }
+  .notice:not(:empty) { margin-top:.6rem; color:var(--quiet); font-size:.75rem }
+  @container (max-width: 170px) {
+    .record-row { gap:8px }
+    .record { width:44px }
+    button { width:25px; height:30px }
+    button[data-play] { width:36px; height:36px }
+    .label { font-size:.54rem }
+  }
+  @keyframes sky-spin { to { transform:rotate(360deg) } }
+  @keyframes sky-pulse { 50% { box-shadow:0 0 0 5px #efa35739 } }
+  @media (prefers-reduced-motion: reduce) {
+    .record, [data-playing] .label i { animation:none }
+    button, .volume-tray { transition:none }
+    button[data-play]:hover, button:active { transform:none }
+  }
+</style>

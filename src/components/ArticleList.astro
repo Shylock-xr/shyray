@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
+import PaperLinks from "./blog/PaperLinks.astro";
 interface Props {posts: CollectionEntry<"post">[]; lead?: boolean}
 const {posts,lead=false}=Astro.props;
 ---
 <div class="feed">
  {posts.length === 0 && <p>New articles will appear here.</p>}
  {posts.map(({id,data},i)=>
-  <a class:list={["story",{lead:lead && i===0}]} href={`/posts/${id}/`}>
+  <div class:list={["story",{lead:lead && i===0}]}>
+  <a class="story-entry" href={`/posts/${id}/`}>
    <div>
     <div class="stamp"><FormattedDate date={data.publishDate}/>{data.tags[0] && <span>{data.tags[0] === "rsi" ? "RSI" : data.tags[0]}</span>}</div>
     <h2>{data.title}</h2>
@@ -39,5 +41,7 @@ const {posts,lead=false}=Astro.props;
     }).join('')} stroke={j===10?'var(--signal)':'currentColor'} stroke-width={j===10?2.8:1.1} opacity={j===10?1:(.45+j*.031)}/>)}
     <path d="M128 19v77" stroke="var(--signal)" stroke-dasharray="3 4"/><circle cx="128" cy="58" r="4" fill="var(--signal)"/>
    </svg>}
-  </a>)}
+  </a>
+  <PaperLinks id={id} compact/>
+  </div>)}
 </div>

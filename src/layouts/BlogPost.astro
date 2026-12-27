@@ -4,6 +4,8 @@ import { type CollectionEntry, render } from "astro:content";
 import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
 import ArticleExperiment from "@/components/blog/ArticleExperiment.astro";
+import PaperLinks from "@/components/blog/PaperLinks.astro";
+import DistServeFigure from "@/components/blog/DistServeFigure.astro";
 import WebMentions from "@/components/blog/webmentions/index.astro";
 
 import BaseLayout from "./Base.astro";
@@ -29,7 +31,10 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 	}}
 >
 	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-12"><Masthead content={post} readingTime={readingTime} /></div>
+		<div id="blog-hero" class="mb-12">
+			<Masthead content={post} readingTime={readingTime} />
+			<PaperLinks id={post.id} />
+		</div>
 		{post.data.experiment && <ArticleExperiment kind={post.data.experiment} />}
 		<div class="flex flex-col gap-10 ">
 			{!!headings.length && <TOC headings={headings} />}
@@ -37,6 +42,7 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 				class="prose w-full max-w-none prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-muted prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>
 				<slot />
+				{post.id === "first-token-latency" && <DistServeFigure />}
 				<WebMentions />
 			</div>
 		</div>

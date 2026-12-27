@@ -1,0 +1,118 @@
+---
+import {getCollection} from "astro:content";
+import {getAllPosts} from "@/data/post";
+import {collectionDateSort} from "@/utils/date";
+import {siteConfig} from "@/site.config";
+import profile from "../../content/site.json";
+import FormattedDate from "@/components/FormattedDate.astro";
+import Listening from "@/components/Listening.astro";
+import Ink from "@/components/Ink.astro";
+import DistServeFigure from "@/components/blog/DistServeFigure.astro";
+const posts=(await getAllPosts()).sort(collectionDateSort);
+const notes=(await getCollection("note")).sort(collectionDateSort);
+const projects=(await getCollection("project")).sort((a,b)=>a.data.order-b.data.order);
+const dateId=(date:Date)=>date.toISOString().slice(0,10);
+const allTags=Array.from(new Set(posts.flatMap(p=>p.data.tags)));
+const tagName=(k:string)=>({rsi:"RSI","on-device":"On-device","kv-cache":"KV cache","speculative-decoding":"Speculative decoding"}[k]||k.charAt(0).toUpperCase()+k.slice(1));
+const thumbs:Record<string,string>={rsi:"/improver.webp",cache:"/cache.svg",draft:"/draft.svg"};
+const articleCovers:Record<string,string>={"retry-metrics":"/retry.svg","small-test-fixture":"/fixture.svg","reading-a-benchmark":"/benchmark.svg"};
+const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
+---
+<div class="journal-home">
+ <section class="winter" aria-label="Introduction">
+  <img class="scenery" src="/winter.webp" fetchpriority="high" alt="" width="2172" height="724" />
+  <div class="winter-copy">
+   <p class="eyebrow"><span></span>Research journal</p>
+   <h1>Shyray’s <em>Notebook</em></h1>
+   <p class="lead-copy">Exploring self-improving agents, on-device AI<br class="long-line" /> and faster inference.</p>
+   <div class="winter-actions">
+    <a class="primary-action" href={posts[0]?`/posts/${posts[0].id}/`:'/posts/'}>Read latest <Ink name="arrow" size={18}/></a>
+    {posts.length>1 && <button type="button" data-shuffle><Ink name="shuffle" size={17}/>Surprise me</button>}
+   </div>
+  </div>
+  <div class="flakes" aria-hidden="true">{Array.from({length:22},(_,j)=><i style={`--x:${(37*j+18)%99}%;--s:${2+(j%3)}px;--t:${8+j%9}s;--d:${-((j*4.1)%15)}s`}/>)}</div>
+  <svg class="shore" preserveAspectRatio="none" viewBox="0 0 1440 58" aria-hidden="true">
+   <path opacity=".46" d="M0 14Q260 60 641 27T1440 23V58H0Z"/>
+   <path opacity=".68" d="M0 4C283 71 440 5 782 34S1160 55 1440 8V58H0Z"/>
+   <path d="M0 31C263 64 496 24 720 23S1100 65 1440 27V58H0Z"/>
+  </svg>
+ </section>
+ <div class="finder" role="search">
+  <Ink name="search" size={21}/>
+  <input type="search" autocomplete="off" id="local-find" aria-label="Filter articles by title, topic or keyword" placeholder="Search articles, topics and keywords…" />
+  <kbd aria-hidden="true">/</kbd>
+  <button class="clear-field" type="button" data-clear hidden aria-label="Clear search"><Ink name="close" size={20}/></button>
+ </div>
+ <div class="shelves">
+  <aside class="bio-rail" aria-label="About the author and topics">
+   <section class="sheet bio">
+    <a class="portrait" aria-label={`About ${siteConfig.author}`} href="/about/">
+     <img class="author-photo" src="/avatar.webp" width="384" height="384" alt="Two hands intertwined with a red ribbon" />
+     <span class="medal"><Ink name="spark" size={16}/></span>
+    </a>
+    <h2>{siteConfig.author}</h2>
+    <p>Reading papers, building tools and testing ideas in code.</p>
+    <div class="bio-actions">
+     <a aria-label="GitHub profile" title="GitHub" target="_blank" rel="noopener noreferrer" href={profile.github||"https://github.com/Shylock-xr"}><Ink name="github"/></a>
+     <a href="/rss.xml" title="Subscribe to articles" aria-label="Article RSS"><Ink name="rss"/></a>
+     <a href="/about/" title="About" aria-label="About this notebook"><Ink name="book"/></a>
+    </div>
+    <div class="stats">
+     <a href="/posts/"><b>{posts.length}</b>Articles</a>
+     <a href="/notes/"><b>{notes.length}</b>Notes</a>
+     <a href="/projects/"><b>{projects.length}</b>{projects.length===1?'Project':'Projects'}</a>
+    </div>
+   </section>
+   <section class="sheet sidebox topics">
+    <h2><Ink name="tags"/>Topics</h2>
+    <div class="chipgroup">{allTags.map(t=><button type="button" aria-pressed="false" data-topic={t}>{tagName(t)}</button>)}</div>
+   </section>
+   <section class="sheet sidebox workbench">
+    <h2><Ink name="code"/>Projects</h2>
+    {projects.map(p=><a href={`/projects/${p.id}/`}>{p.data.title}<Ink name="link" size={15}/></a>)}
+   </section>
+  </aside>
+  <section class="post-rail" id="articles">
+   <div class="feedtop">
+    <h2 id="feed-title">Latest articles</h2>
+    <button class="reading-list" data-saved-filter type="button" aria-pressed="false"><Ink name="mark" size={16}/>Saved <span data-count>0</span></button>
+   </div>
+   <div class="filter-note" hidden><span aria-live="polite"></span><button type="button" data-reset-all>Clear filters</button></div>
+   <div class="card-list">
+    {posts.map(({id,data,body},i)=>
+     <article class:list={["sheet paper-card",{"image-start":i%2===1,"has-figure":id==="first-token-latency"}]} data-story={id} data-day={dateId(data.publishDate)} data-tags={data.tags.join(' ')} data-query={[data.title,data.description,...data.tags].join(' ').toLowerCase()}>
+       <a class="article-open" href={`/posts/${id}/`}>
+        <div class="card-words">
+         <div class="story-meta"><FormattedDate date={data.publishDate}/><span class="meta-dot"></span><span>{Math.max(1,Math.ceil((body||'').split(/\s+/).length/225))} min read</span></div>
+         <h3>{data.title}</h3><p>{data.description}</p>
+         <div class="card-tags">{data.tags.slice(0,2).map(t=><span>{tagName(t)}</span>)}</div>
+        </div>
+        {id!=="first-token-latency" && <div class="art-frame">
+         <img src={articleCovers[id]||thumbs[data.experiment||""]||fallback[i%fallback.length]} alt="" width="320" height="320" loading={i<2?"eager":"lazy"}/>
+        </div>}
+       </a>
+       {id==="first-token-latency" && <DistServeFigure compact/>}
+       <button type="button" class="save-post" data-save={id} aria-label={`Save ${data.title}`} aria-pressed="false" title="Save article"><Ink name="mark" size={17}/></button>
+     </article>)}
+   </div>
+   <div class="sheet nothing" hidden>
+    <Ink name="book" size={30}/><h3>No matching articles</h3><p>Try another keyword or choose a different topic.</p>
+    <button type="button" data-reset-all>Show all articles</button>
+   </div>
+   <a class="archive-link" href="/posts/">Article archive <Ink name="arrow" size={17}/></a>
+  </section>
+  <aside class="tools-rail" aria-label="Music, calendar and notes">
+   <Listening/>
+   <section class="sheet sidebox planner">
+    <div class="month-bar"><h2 data-month aria-live="polite">Calendar</h2><div><button type="button" aria-label="Previous month" data-month-shift="-1"><Ink name="prev" size={17}/></button><button type="button" aria-label="Next month" data-month-shift="1"><Ink name="next" size={17}/></button></div></div>
+    <div class="days-label">{["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=><span>{d}</span>)}</div>
+    <div class="month-days"></div>
+    <button type="button" class="jump-newest" data-recent><i></i>Latest post <Ink name="next" size={14}/></button>
+   </section>
+   <section class="sheet sidebox memo">
+    <h2><Ink name="edit"/>Notes</h2>
+    {notes.map(n=><a href={`/notes/${n.id}/`}><FormattedDate date={n.data.publishDate}/><span>{n.data.title}</span></a>)}
+   </section>
+  </aside>
+ </div>
+</div>

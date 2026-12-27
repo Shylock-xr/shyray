@@ -3,12 +3,21 @@ import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 import { menuLinks, siteConfig } from "@/site.config";
 import profile from "../../../content/site.json";
+import Ink from "@/components/Ink.astro";
+const route=Astro.url.pathname;
+const items=[{path:"/",title:"Home"},...menuLinks,{path:"/tags/",title:"Tags"}];
 ---
 <header class="mast" id="main-header">
+ <div class="mast-inner">
   <a href="/" class="wordmark"><img src="/icon.svg" width="35" height="35" alt="" />{siteConfig.title}</a>
-  <nav aria-label="Main">{menuLinks.map(link=>
-    <a href={link.path} aria-current={Astro.url.pathname.startsWith(link.path) ? "page" : undefined}>{link.title}</a>)}
+  <nav aria-label="Main" id="main-nav">{items.map(link=>
+    <a href={link.path} aria-current={route===link.path||(link.path!=="/"&&route.startsWith(link.path)) ? "page" : undefined}>{link.title}</a>)}
   </nav>
-  <div class="tools"><Search/><ThemeToggle/></div>
+  <div class="tools"><Search/><ThemeToggle/>
+   <button type="button" class="tool" data-fx title="Toggle effects" aria-pressed="true" aria-label="Visual effects"><Ink name="spark" /></button>
+   <button type="button" class="tool mobile-menu" data-menu aria-label="Main menu" aria-controls="main-nav" aria-expanded="false"><Ink name="menu" /></button>
+  </div>
   {profile.samplePreview && <p class="sample-caption">Preview · Draft edition</p>}
+ </div>
+ <span class="reading-line" aria-hidden="true"></span>
 </header>
