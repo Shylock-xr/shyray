@@ -54,7 +54,15 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
      <span class="medal"><Ink name="spark" size={16}/></span>
     </a>
     <h2>{siteConfig.author}</h2>
-    <p>Reading papers, building tools and testing ideas in code.</p>
+    <address class="bio-contacts" aria-label="Contact">
+     {profile.emails.map(email=>
+      <a href={`mailto:${email}`}><Ink name="mail" size={15}/><span>{email}</span></a>
+     )}
+     <div><Ink name="chat" size={15}/>WeChat <strong id="wechat-id">{profile.wechat}</strong>
+      <button type="button" data-copy-wechat hidden aria-label="Copy WeChat ID" title="Copy WeChat ID"><Ink name="copy" size={14}/></button>
+      <span role="status" class="copy-status"></span>
+     </div>
+    </address>
     <div class="bio-actions">
      <a aria-label="GitHub profile" title="GitHub" target="_blank" rel="noopener noreferrer" href={profile.github||"https://github.com/Shylock-xr"}><Ink name="github"/></a>
      <a href="/rss.xml" title="Subscribe to articles" aria-label="Article RSS"><Ink name="rss"/></a>
@@ -135,3 +143,23 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
   </aside>
  </div>
 </div>
+<script>
+ const copy = document.querySelector<HTMLButtonElement>("[data-copy-wechat]");
+ const handle = document.querySelector<HTMLElement>("#wechat-id");
+ const status = document.querySelector<HTMLElement>(".copy-status");
+ if (copy && handle && status && navigator.clipboard?.writeText) {
+   copy.hidden = false;
+   let reset: number;
+   copy.addEventListener("click", async () => {
+     try {
+       await navigator.clipboard.writeText(handle.textContent.trim());
+       status.textContent = "Copied";
+     } catch {
+       window.getSelection()?.selectAllChildren(handle);
+       status.textContent = "Copy manually";
+     }
+     clearTimeout(reset);
+     reset = window.setTimeout(() => { status.textContent = ""; }, 2000);
+   });
+ }
+</script>

@@ -80,7 +80,15 @@ html[data-theme=dark] .winter:before{background:linear-gradient(90deg,#061326c7,
 .author-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff;outline:1px solid #19375712}
 .medal{position:absolute;right:0;bottom:4px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ice-sheet);color:#fff;background:#4c80b9}
 .bio h2,.feedtop h2{font:700 1.45rem/1.18 var(--ice-serif);letter-spacing:-.035em;color:var(--ice-ink)}
-.bio p{font-size:.89rem;max-width:24ch;line-height:1.58;color:var(--ice-muted);margin:.62rem auto 1.1rem}
+.bio-contacts{display:grid;width:fit-content;max-width:100%;margin:.65rem auto 1rem;color:var(--ice-muted);font:normal .83rem/1.45 "Segoe UI",system-ui,sans-serif;text-align:left}
+.bio-contacts a,.bio-contacts>div{display:flex;align-items:center;gap:.42rem;min-height:1.8rem;position:relative}
+.bio-contacts svg,.bio-contacts a:hover{color:var(--ice-blue)}
+.bio-contacts a span{overflow-wrap:anywhere}
+.bio-contacts a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.bio-contacts strong{font-weight:600;color:var(--ice-ink);user-select:all}
+.bio-contacts button{display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%}
+.bio-contacts button:hover{background:var(--ice-tint)}
+.copy-status:not(:empty){position:absolute;right:0;bottom:100%;padding:.25rem .55rem;border-radius:8px;font-size:.77rem;color:var(--ice-sheet);background:var(--ice-ink)}
 .bio-actions,.stats{display:flex;align-items:center;justify-content:center}
 .bio-actions{gap:.8rem}
 .bio-actions a,.month-bar button{border-radius:50%;display:grid;place-items:center}

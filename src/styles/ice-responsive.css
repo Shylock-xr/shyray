@@ -131,7 +131,7 @@
  .frost-site h1.title{font-size:2rem}
  .stats{max-width:320px;margin-inline:auto}
  .month-days{gap:.4rem 0}
- .bio p{max-width:30ch}
+ .bio-contacts a,.bio-contacts>div{min-height:2.1rem}
  .frost-site .endline{justify-content:center}
 }
 @media(max-width:370px){
