@@ -1095,5 +1095,76 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "original": "https://arxiv.org/html/2612.38927v1/ramp_meter_system.svg"
     }
+  },
+  "what-an-agent-leaves-out-of-the-review-queue": {
+    "label": "Sifting the Noise",
+    "track": "rsi",
+    "papers": [
+      {
+        "name": "Sifting the Noise",
+        "pdf": "https://arxiv.org/pdf/2601.22952v3"
+      }
+    ],
+    "title": "Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering",
+    "author": "Yunpeng Xiong and Ting Zhang",
+    "date": "2026-01-30",
+    "landing": "https://arxiv.org/abs/2601.22952",
+    "note": "ACM published this study on 1 October 2026 in Proceedings of the ACM on Software Engineering (ISSTA). Figure 1 outlines the Java experiments. The C/C++ counts above come from Table 5.",
+    "figure": {
+      "num": 1,
+      "ref": "https://arxiv.org/html/2601.22952v3#S3.F1",
+      "alt": "The study compares three agent frameworks with zero-shot prompting on Java static analysis alerts, then checks the verdicts against reference labels and manual review.",
+      "src": "/figures/2601.22952-fig1.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/html/2601.22952v3/overview.png"
+    }
+  },
+  "when-the-same-prompt-changes-an-agents-decision": {
+    "label": "NDGuard",
+    "track": "edge",
+    "papers": [
+      {
+        "name": "NDGuard",
+        "pdf": "https://arxiv.org/pdf/2612.40881v1"
+      }
+    ],
+    "title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+    "author": "Shubham Gupta et al.",
+    "date": "2026-12-24",
+    "landing": "https://arxiv.org/abs/2612.40881",
+    "note": "Figure 14 shows the monitoring agent used in the replay. The diagram is an excerpt from page 14 of the PDF.",
+    "figure": {
+      "num": 14,
+      "ref": "https://arxiv.org/html/2612.40881v1#A3.F14",
+      "alt": "Sensor facts feed a cause ranking. The model reranks candidates, a gate checks its evidence, and a bounded update determines recommendations. Plant state follows a separate path.",
+      "src": "/figures/2612.40881-fig14.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/pdf/2612.40881v1#page=14"
+    }
+  },
+  "when-should-a-decoder-reserve-memory": {
+    "label": "MemStretch",
+    "track": "speed",
+    "papers": [
+      {
+        "name": "MemStretch",
+        "pdf": "https://arxiv.org/pdf/2612.41918v1"
+      }
+    ],
+    "title": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+    "author": "Qize Yang et al.",
+    "date": "2026-12-25",
+    "landing": "https://arxiv.org/abs/2612.41918",
+    "figure": {
+      "num": 3,
+      "ref": "https://arxiv.org/html/2612.41918v1#S2.F3",
+      "alt": "MemStretch tracks prefill progress, schedules requests that fit, and transfers cached keys and values across several network paths to the decode GPU.",
+      "src": "/figures/2612.41918-fig3.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/html/2612.41918v1/intro.png"
+    }
   }
 }
