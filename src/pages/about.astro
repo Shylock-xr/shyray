@@ -1,15 +1,109 @@
 ---
 import Base from "@/layouts/Base.astro";
+import Contacts from "@/components/Contacts.astro";
+import Ink from "@/components/Ink.astro";
 import profile from "../../content/site.json";
+
+const interests = [
+ {
+  title: "Recursive self-improvement (RSI)",
+  question: "When an agent rewrites its own tools, does it still do better on new tasks if both versions get the same number of attempts?",
+  href: "/posts/rsi-improver/",
+  link: "Compare two agents",
+  icon: "M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6",
+ },
+ {
+  title: "On-device inference",
+  question: "How much conversation history can a phone keep once the model, the KV cache and the next reply all have to fit in memory?",
+  href: "/posts/on-device-kv-cache/",
+  link: "Estimate the memory budget",
+  icon: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM10 5h4m-3 14h2",
+ },
+ {
+  title: "Inference acceleration",
+  question: "When does drafting extra tokens save time, and when does the cost of verifying them slow the whole reply down?",
+  href: "/posts/speculative-decoding-cost/",
+  link: "Try different draft lengths",
+  icon: "M4 19a10 10 0 1 1 16 0H4ZM12 15l5-6M6 13h1m1-5 1 1m3-4v1m5 7h1",
+ },
+];
 ---
-<Base meta={{title:"About"}}>
- <article class="prose" data-pagefind-body>
-  <h1>Hi, I’m {profile.author}.</h1>
-  <p>{profile.about}</p>
-  <h2>How to read this notebook</h2>
-  <p><a href="/posts/">Articles</a> follow one question from the first observation to a worked example. <a href="/notes/">Notes</a> are short reminders for the next time I reach the same problem. <a href="/projects/">Projects</a> collect the tools and code behind the examples.</p>
-  <p>Try matching the two agents’ budgets in <a href="/posts/rsi-improver/">the RSI article</a>, or change the reply length in <a href="/posts/first-token-latency/">the latency comparison</a>.</p>
-  <p>The reading notes link to the original papers, including preprints. Measurements come from the cited authors. The interactive examples use illustrative numbers, and the suggested follow-up tests are ideas to try. The three earlier articles, short notes and Run Ledger project are samples.</p>
-  {profile.github && <p><a href={profile.github}>Find me on GitHub ↗</a></p>}
+<Base meta={{title:"About", description:profile.about}}>
+ <article class="about" data-pagefind-body>
+  <header class="intro">
+   <div class="identity">
+    <div class="portrait">
+     <img class="author-photo" src={profile.avatar} width="512" height="512" alt="Two hands intertwined with a red ribbon"/>
+     <span class="medal"><Ink name="spark" size={16}/></span>
+    </div>
+    <div>
+     <h1>{profile.author}</h1>
+     <a class="github" href={profile.github} target="_blank" rel="noopener noreferrer">
+      <Ink name="github" size={16}/> Shylock-xr <Ink name="link" size={14}/>
+     </a>
+    </div>
+   </div>
+   <p>{profile.about}</p>
+   <section class="contact">
+    <h2>Get in touch</h2>
+    <Contacts/>
+   </section>
+  </header>
+  <section>
+   <h2>Research interests</h2>
+   {interests.map(({title, question, href, link, icon}) => (
+    <a class="interest" href={href}>
+     <span class="symbol">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+     </span>
+     <h3>{title}</h3>
+     <p>{question}</p>
+     <span class="try">{link} <Ink name="arrow" size={16}/></span>
+    </a>
+   ))}
+  </section>
+  <footer>
+   <h2>Inside the notebook</h2>
+   <p>Each research <a href="/posts/">article</a> links to the paper behind it. The authors report the measurements. I use illustrative numbers in the interactive examples and suggest tests I’d like to try next.</p>
+   <p>The three starter articles, short <a href="/notes/">notes</a> and the <a href="/projects/">Run Ledger project</a> are examples of how I organise this notebook.</p>
+  </footer>
  </article>
 </Base>
+
+<style>
+ .about { color:var(--ice-ink); font-size:1rem; line-height:1.65 }
+ h1,h2,h3 { font-family:var(--ice-serif); font-weight:700; line-height:1.2; letter-spacing:-.025em }
+ h1 { font-size:clamp(1.65rem,4.2vw,2.45rem); overflow-wrap:anywhere }
+ h2 { font-size:1.7rem }
+ h3 { font-size:1.3rem }
+ p { color:var(--ice-muted) }
+ .intro { display:grid; align-items:center; grid-template-columns:1fr auto; gap:1rem 2rem; padding-bottom:2rem; margin-bottom:2rem; border-bottom:1px solid var(--ice-stroke) }
+ .identity { display:flex; gap:1.15rem; align-items:center }
+ .portrait { margin:0; width:96px; flex:none }
+ .github,.try { display:inline-flex; gap:.42rem; align-items:center; color:var(--ice-blue); font-size:.9rem; font-weight:600 }
+ .github { margin-top:.4rem }
+ .contact { grid-area:1/2/3/3; padding:1.25rem 1.45rem; background:var(--ice-tint); border-radius:18px }
+ .contact h2 { font-size:1.25rem }
+ .contact :global(.bio-contacts) { margin:.6rem 0 0; font-size:.92rem; color:var(--ice-ink); gap:.22rem }
+ .contact :global(button:hover) { background:var(--ice-sheet) }
+ .interest { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.36rem 1rem; padding:1.35rem 0; color:inherit }
+ .interest + .interest,footer { border-top:1px solid var(--ice-stroke) }
+ .symbol { display:grid; place-items:center; align-self:start; grid-row:1/4; width:44px; height:44px; color:var(--ice-blue); background:var(--ice-tint); border-radius:50% }
+ .interest p { font-size:.96rem; max-width:70ch }
+ .interest:hover h3,footer a { color:var(--ice-blue) }
+ .interest:hover .try,.github:hover,footer a { text-decoration:underline; text-underline-offset:.21em }
+ footer { padding-top:1.6rem; font-size:.94rem }
+ footer h2 { font-size:1.35rem }
+ footer p { margin-top:.6rem }
+ @media(max-width:740px) {
+  .intro { grid-template-columns:1fr; gap:1.2rem; padding-bottom:1.5rem; margin-bottom:1.5rem }
+  .identity { gap:.85rem }
+  .portrait { width:clamp(66px,21vw,88px) }
+  .contact { grid-area:auto; padding:1rem 1.2rem }
+  .contact :global(.bio-contacts) { gap:0 }
+  .interest { gap:.55rem .75rem }
+  .symbol { grid-row:1; width:37px; height:37px }
+  .interest p,.try { grid-column:1/-1 }
+  h3 { font-size:1.2rem }
+ }
+</style>

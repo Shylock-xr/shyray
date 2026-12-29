@@ -2,11 +2,12 @@
   "title": "fy-shyray233",
   "author": "fy-shyray233",
   "description": "Research notes on recursive self-improvement, on-device language models and faster inference.",
-  "about": "I’m interested in how AI agents improve their own tools and how language models can run within the limits of a phone. This notebook is where I work through papers, test assumptions and keep the calculations small enough to check by hand.",
+  "about": "I study how AI agents learn from feedback and how to run language models on limited hardware. When a paper reports a gain, I like to work out what it cost in attempts, memory or time.",
+  "avatar": "/avatar.webp?v=original-2",
   "samplePreview": false,
   "emails": ["xr1917740741@gmail.com", "1917740741@qq.com"],
   "wechat": "B8AC41",
-  "github": "",
+  "github": "https://github.com/Shylock-xr",
   "url": "",
   "icp": ""
 }

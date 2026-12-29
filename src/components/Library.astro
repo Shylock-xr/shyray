@@ -7,6 +7,7 @@ import profile from "../../content/site.json";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Listening from "@/components/Listening.astro";
 import Ink from "@/components/Ink.astro";
+import Contacts from "@/components/Contacts.astro";
 import PaperFigure from "@/components/blog/PaperFigure.astro";
 import {getStudy} from "@/data/research";
 const posts=(await getAllPosts()).sort(collectionDateSort);
@@ -50,21 +51,13 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
   <aside class="bio-rail" aria-label="About the author and topics">
    <section class="sheet bio">
     <a class="portrait" aria-label={`About ${siteConfig.author}`} href="/about/">
-     <img class="author-photo" src="/avatar.webp?v=original-2" width="512" height="512" alt="Two hands intertwined with a red ribbon" />
+     <img class="author-photo" src={profile.avatar} width="512" height="512" alt="Two hands intertwined with a red ribbon" />
      <span class="medal"><Ink name="spark" size={16}/></span>
     </a>
     <h2>{siteConfig.author}</h2>
-    <address class="bio-contacts" aria-label="Contact">
-     {profile.emails.map(email=>
-      <a href={`mailto:${email}`}><Ink name="mail" size={15}/><span>{email}</span></a>
-     )}
-     <div><Ink name="chat" size={15}/>WeChat <strong id="wechat-id">{profile.wechat}</strong>
-      <button type="button" data-copy-wechat hidden aria-label="Copy WeChat ID" title="Copy WeChat ID"><Ink name="copy" size={14}/></button>
-      <span role="status" class="copy-status"></span>
-     </div>
-    </address>
+    <Contacts />
     <div class="bio-actions">
-     <a aria-label="GitHub profile" title="GitHub" target="_blank" rel="noopener noreferrer" href={profile.github||"https://github.com/Shylock-xr"}><Ink name="github"/></a>
+     <a aria-label="GitHub profile" title="GitHub" target="_blank" rel="noopener noreferrer" href={profile.github}><Ink name="github"/></a>
      <a href="/rss.xml" title="Subscribe to articles" aria-label="Article RSS"><Ink name="rss"/></a>
      <a href="/about/" title="About" aria-label="About this notebook"><Ink name="book"/></a>
     </div>
@@ -143,23 +136,3 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
   </aside>
  </div>
 </div>
-<script>
- const copy = document.querySelector<HTMLButtonElement>("[data-copy-wechat]");
- const handle = document.querySelector<HTMLElement>("#wechat-id");
- const status = document.querySelector<HTMLElement>(".copy-status");
- if (copy && handle && status && navigator.clipboard?.writeText) {
-   copy.hidden = false;
-   let reset: number;
-   copy.addEventListener("click", async () => {
-     try {
-       await navigator.clipboard.writeText(handle.textContent.trim());
-       status.textContent = "Copied";
-     } catch {
-       window.getSelection()?.selectAllChildren(handle);
-       status.textContent = "Copy manually";
-     }
-     clearTimeout(reset);
-     reset = window.setTimeout(() => { status.textContent = ""; }, 2000);
-   });
- }
-</script>
