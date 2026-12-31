@@ -8,7 +8,7 @@ const {posts,lead=false}=Astro.props;
 <div class="feed">
  {posts.length === 0 && <p>New articles will appear here.</p>}
  {posts.map(({id,data},i)=>
-  <div class:list={["story",{lead:lead && i===0}]}>
+  <div class:list={["story",{lead:lead && i===0}]} data-story={id} data-published={data.publishDate.toISOString()}>
   <a class="story-entry" href={`/posts/${id}/`}>
    <div>
     <div class="stamp"><FormattedDate date={data.publishDate}/>{data.tags[0] && <span>{data.tags[0] === "rsi" ? "RSI" : data.tags[0]}</span>}</div>

@@ -7,7 +7,7 @@ const notes=(await getCollection("note")).sort(collectionDateSort);
 ---
 <Base meta={{title:"Notes"}}>
  <div class="sectionline"><h1>Notes</h1><a href="/notes/rss.xml">RSS ↗</a></div>
- <div class="space-y-6 mt-8">
+ <div class="space-y-6 mt-8" data-notes>
  {notes.length===0 && <p>Short notes will appear here.</p>}
  {notes.map(note=><Note note={note} as="h2" isPreview/>)}
  </div>

@@ -14,6 +14,8 @@ const { Content } = await render(note);
 
 <article
 	class:list={[isPreview && "bg-global-text/5 block rounded-md px-6 py-5"]}
+	data-note={isPreview ? note.id : undefined}
+	data-published={isPreview ? note.data.publishDate.toISOString() : undefined}
 	data-pagefind-body={isPreview ? false : true}
 >
 	<Tag class="title" class:list={{ "text-base": isPreview }}>

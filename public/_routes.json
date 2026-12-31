@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/desk/*", "/", "/about*", "/posts*", "/notes*", "/projects*", "/tags*", "/rss.xml", "/sitemap-0.xml"],
+  "exclude": []
+}

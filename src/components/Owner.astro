@@ -1,0 +1,54 @@
+<button id="owner-login" type="button" lang="zh-CN" aria-haspopup="dialog" aria-controls="owner-access" data-pagefind-ignore hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 10h12v11H6zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2" />
+  </svg>
+  站主登录
+</button>
+<dialog id="owner-access" lang="zh-CN" aria-labelledby="owner-heading" aria-describedby="owner-hint" data-pagefind-ignore>
+  <div class="heading">
+    <h2 id="owner-heading">站主登录</h2>
+    <button type="button" id="owner-close" aria-label="关闭登录窗口">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <p id="owner-hint">正在检查登录状态…</p>
+  <form method="dialog" hidden novalidate>
+    <input type="text" name="username" autocomplete="username" value="owner" hidden />
+    <label for="owner-password">密码</label>
+    <input id="owner-password" name="password" type="password" required minlength="12" autocomplete="current-password" />
+    <div id="owner-repeat" hidden>
+      <label for="owner-confirm">确认密码</label>
+      <input id="owner-confirm" name="confirmation" type="password" minlength="12" autocomplete="new-password" disabled />
+    </div>
+    <button type="submit">登录</button>
+  </form>
+  <p id="owner-status" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+  import "../desk/access.js";
+</script>
+<style>
+  #owner-login { display:inline-flex; align-items:center; gap:5px; color:var(--ice-muted); font-size:13px; padding:6px 0 }
+  #owner-login:hover { color:var(--ice-blue) }
+  #owner-access {
+    margin:auto; width:min(400px, calc(100vw - 28px)); max-height:calc(100dvh - 32px);
+    padding:clamp(20px, 4vw, 30px); background:var(--ice-sheet); color:var(--ice-ink);
+    border:1px solid var(--ice-stroke); border-radius:20px; box-shadow:0 18px 68px #0a203a35;
+    font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; text-align:left;
+  }
+  #owner-access::backdrop { background:#0819326b; backdrop-filter:blur(4px) }
+  .heading { display:flex; align-items:center; justify-content:space-between; gap:8px }
+  h2 { font-size:22px; font-weight:650; line-height:1.35 }
+  #owner-close { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:var(--ice-muted) }
+  #owner-close:hover { background:var(--ice-tint); color:var(--ice-blue) }
+  #owner-hint { color:var(--ice-muted); margin-top:10px }
+  label { display:block; font-weight:550; margin:18px 0 6px }
+  input[type=password] { width:100%; background:var(--ice-bg); border:1px solid var(--ice-stroke); border-radius:10px; padding:10px 12px; color:var(--ice-ink); font-size:16px }
+  button[type=submit] { display:block; width:100%; margin-top:22px; background:#3269a3; color:white; font-weight:600; padding:11px 12px; border-radius:10px }
+  button[type=submit]:hover { background:#225a94 }
+  button:disabled { opacity:.65; cursor:wait }
+  #owner-status:not(:empty) { margin-top:12px; color:var(--ice-blue); overflow-wrap:anywhere }
+  #owner-status.error { color:#b34538 }
+  :global(html[data-theme=dark]) #owner-status.error { color:#ffab9e }
+  :global(html:has(#owner-access[open])) { overflow:hidden }
+</style>

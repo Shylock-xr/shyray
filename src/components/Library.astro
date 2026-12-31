@@ -30,7 +30,7 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
    <h1>Shyray’s <em>Notebook</em></h1>
    <p class="lead-copy">Exploring self-improving agents, on-device AI<br class="long-line" /> and faster inference.</p>
    <div class="winter-actions">
-    <a class="primary-action" href={posts[0]?`/posts/${posts[0].id}/`:'/posts/'}>Read latest <Ink name="arrow" size={18}/></a>
+    <a class="primary-action" data-published={posts[0]?.data.publishDate.toISOString()} href={posts[0]?`/posts/${posts[0].id}/`:'/posts/'}>Read latest <Ink name="arrow" size={18}/></a>
     {posts.length>1 && <button type="button" data-shuffle><Ink name="shuffle" size={17}/>Surprise me</button>}
    </div>
   </div>
@@ -62,9 +62,9 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
      <a href="/about/" title="About" aria-label="About this notebook"><Ink name="book"/></a>
     </div>
     <div class="stats">
-     <a href="/posts/"><b>{posts.length}</b>Articles</a>
-     <a href="/notes/"><b>{notes.length}</b>Notes</a>
-     <a href="/projects/"><b>{projects.length}</b>{projects.length===1?'Project':'Projects'}</a>
+     <a href="/posts/" data-total={posts.length}><b>{posts.length}</b>Articles</a>
+     <a href="/notes/" data-total={notes.length}><b>{notes.length}</b>Notes</a>
+     <a href="/projects/" data-total={projects.length}><b>{projects.length}</b>{projects.length===1?'Project':'Projects'}</a>
     </div>
    </section>
    <section class="sheet sidebox topics">
@@ -90,14 +90,16 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
     {posts.map(({id,data,body},i)=>{
      const study=getStudy(id);
      return (
-     <article class:list={["sheet paper-card",{"image-start":i%2===1,"has-figure":!!study}]} data-story={id} data-day={dateId(data.publishDate)} data-tags={[...data.tags,study&&"track-"+study.track,data.experiment&&"interactive"].filter(Boolean).join(' ')} data-query={[data.title,data.description,study?.title,study?.author,study?.label,study?.landing,...data.tags].join(' ').toLowerCase()}>
+     <article class:list={["sheet paper-card",{"image-start":i%2===1,"has-figure":!!study}]} data-story={id} data-day={dateId(data.publishDate)} data-published={data.publishDate.toISOString()}
+      data-study={study && encodeURIComponent([study.title,study.author,study.label,study.landing].join(' ').toLowerCase())}
+      data-tags={[...data.tags,study&&"track-"+study.track,data.experiment&&"interactive"].filter(Boolean).join(' ')} data-query={[data.title,data.description,study?.title,study?.author,study?.label,study?.landing,...data.tags].join(' ').toLowerCase()}>
        <a class="article-open" href={`/posts/${id}/`}>
         <div class="card-words">
          <div class="story-meta">
           {study && !data.experiment
             ? <span>Paper <FormattedDate date={new Date(study.date)} dateTimeOptions={{timeZone:"UTC"}}/></span>
             : <FormattedDate date={data.publishDate}/>}
-          <span class="meta-dot"></span><span>{Math.max(1,Math.ceil((body||'').split(/\s+/).length/225))} min read</span>
+          <span class="meta-dot"></span><span data-read-time>{Math.max(1,Math.ceil((body||'').split(/\s+/).length/225))} min read</span>
          </div>
          <h3>{data.title}</h3><p>{data.description}</p>
          <div class="card-tags">{data.tags.slice(0,2).map(t=><span>{tagName(t)}</span>)}</div>
@@ -131,7 +133,7 @@ const fallback=["/draft.svg","/cache.svg","/fixture.svg"];
    </section>
    <section class="sheet sidebox memo">
     <h2><Ink name="edit"/>Notes</h2>
-    {notes.map(n=><a href={`/notes/${n.id}/`}><FormattedDate date={n.data.publishDate}/><span>{n.data.title}</span></a>)}
+    {notes.map(n=><a href={`/notes/${n.id}/`} data-published={n.data.publishDate.toISOString()}><FormattedDate date={n.data.publishDate}/><span>{n.data.title}</span></a>)}
    </section>
   </aside>
  </div>

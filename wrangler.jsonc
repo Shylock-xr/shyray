@@ -1,0 +1,16 @@
+{
+  "name": "fy-shyray233",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-01-01",
+  "env": {
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "shyray-editor",
+          "database_id": "2ab7474f-cbba-49a9-a29c-5dbfc8c909f7"
+        }
+      ]
+    }
+  }
+}

@@ -1,9 +1,11 @@
 ---
 import { siteConfig } from "@/site.config";
 import profile from "../../../content/site.json";
+import Owner from "../Owner.astro";
 ---
 <footer class="endline">
   <span>© {new Date().getFullYear()} {siteConfig.author}</span>
   {profile.icp && <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{profile.icp}</a>}
   <nav aria-label="Feeds"><a href="/rss.xml">Article RSS</a><a href="/notes/rss.xml">Note RSS</a></nav>
+  <Owner />
 </footer>
