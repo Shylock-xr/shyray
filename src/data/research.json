@@ -1166,5 +1166,72 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "original": "https://arxiv.org/html/2612.41918v1/intro.png"
     }
+  },
+  "when-an-agent-should-claim-a-fix": {
+    "label": "EviMap",
+    "track": "rsi",
+    "papers": [
+      {
+        "name": "EviMap",
+        "pdf": "https://arxiv.org/pdf/2612.48915v1"
+      }
+    ],
+    "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+    "author": "Yan Zhan et al.",
+    "date": "2026-12-30",
+    "landing": "https://arxiv.org/abs/2612.48915",
+    "note": "Figure 2 is an excerpt from page 3 of the preprint, rendered from the original PDF.",
+    "figure": {
+      "num": 2,
+      "ref": "https://arxiv.org/html/2612.48915v1#S3.F2",
+      "alt": "EviMap pairs successful and failed runs, screens three possible edits and separates the decision to keep an edit from the record of confirmed fixes and regressions.",
+      "src": "/figures/2612.48915-fig2.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/pdf/2612.48915v1#page=3"
+    }
+  },
+  "an-ssd-deadline-for-quantized-weights": {
+    "label": "QUESO",
+    "track": "edge",
+    "papers": [
+      {
+        "name": "QUESO",
+        "pdf": "https://arxiv.org/pdf/2612.44512v1"
+      }
+    ],
+    "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+    "author": "Seong Hoon Seo et al.",
+    "date": "2026-12-28",
+    "landing": "https://arxiv.org/abs/2612.44512",
+    "figure": {
+      "num": 3,
+      "ref": "https://arxiv.org/html/2612.44512v1#S3.F3",
+      "alt": ""
+    }
+  },
+  "what-survives-a-rejected-draft-token": {
+    "label": "GGUFlash",
+    "track": "speed",
+    "papers": [
+      {
+        "name": "GGUFlash",
+        "pdf": "https://arxiv.org/pdf/2612.48743v1"
+      }
+    ],
+    "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+    "author": "Chi Liu et al.",
+    "date": "2026-12-30",
+    "landing": "https://arxiv.org/abs/2612.48743",
+    "note": "Figure 1 is an excerpt from page 2 of the preprint, rendered from the original PDF.",
+    "figure": {
+      "num": 1,
+      "ref": "https://arxiv.org/html/2612.48743v1#S1.F1",
+      "alt": "A verifier checks one anchor and three guesses together. After rejecting the third guess, GGUFlash replays the first three input rows and carries the replacement into the next cycle.",
+      "src": "/figures/2612.48743-fig1.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/pdf/2612.48743v1#page=2"
+    }
   }
 }
