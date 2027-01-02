@@ -1233,5 +1233,75 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "original": "https://arxiv.org/pdf/2612.48743v1#page=2"
     }
+  },
+  "who-decides-what-an-agent-should-improve": {
+    "label": "Gap detection",
+    "track": "rsi",
+    "papers": [
+      {
+        "name": "Gap detection",
+        "pdf": "https://arxiv.org/pdf/2612.50973v1"
+      }
+    ],
+    "title": "Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents",
+    "author": "Florin Cuconasu, Kwei-Herng Lai and Mohammad Alqudah",
+    "date": "2026-12-31",
+    "landing": "https://arxiv.org/abs/2612.50973",
+    "figure": {
+      "num": 1,
+      "ref": "https://arxiv.org/html/2612.50973v1#A1.F1",
+      "alt": "Synthetic conversations split into training, validation and test sets. A refiner revises the definition of a gap, and the detector tests each revision against labeled conversations.",
+      "src": "/figures/2612.50973-fig1.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/html/2612.50973v1/pipeline.png"
+    }
+  },
+  "the-draft-that-never-changed": {
+    "label": "Assayer",
+    "track": "edge",
+    "papers": [
+      {
+        "name": "Assayer",
+        "pdf": "https://arxiv.org/pdf/2612.49335v1"
+      }
+    ],
+    "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+    "author": "Agastya Seth, Yash Tomar and Sehej Jain",
+    "date": "2026-12-30",
+    "landing": "https://arxiv.org/abs/2612.49335",
+    "note": "Figure 1 is an excerpt from page 2 of the Assayer preprint, rendered from the authors’ PDF.",
+    "figure": {
+      "num": 1,
+      "ref": "https://arxiv.org/html/2612.49335v1#S1.F1",
+      "alt": "Assayer builds variants of an agent across six layers, selects a candidate on training scenarios and checks its behavior, resource use and provenance before release.",
+      "src": "/figures/2612.49335-fig1.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/pdf/2612.49335v1#page=2"
+    }
+  },
+  "why-draft-a-field-name-you-already-know": {
+    "label": "DChord",
+    "track": "speed",
+    "papers": [
+      {
+        "name": "DChord",
+        "pdf": "https://arxiv.org/pdf/2612.49951v1"
+      }
+    ],
+    "title": "DChord: Schema-Aware Speculative Decoding for Structured Generation",
+    "author": "Yushan Huang et al.",
+    "date": "2026-12-31",
+    "landing": "https://arxiv.org/abs/2612.49951",
+    "figure": {
+      "num": 2,
+      "ref": "https://arxiv.org/html/2612.49951v1#S3.F2",
+      "alt": "PairDraft predicts field values and their boundaries. A state machine inserts the known JSON keys and PairCut chooses how much of the draft to verify.",
+      "src": "/figures/2612.49951-fig2.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "original": "https://arxiv.org/html/2612.49951v1/overview.png"
+    }
   }
 }
